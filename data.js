@@ -80,16 +80,16 @@ const taiwanFeature = {
 // asOf：数字を確認した日付。サイトに「○○時点」と表示されます（更新したらここも書き換えてください）
 const channelStats = {
   subscribers: "105万人",
-  videoCount: "419本",
-  asOf: "2026年10月20日"
+  videoCount: "420本",
+  asOf: "2026年11月07日"
 };
 
 /* ---------- 再生数ランキング TOP3 ---------- */
 // views も好きな表記でOK（例: "120万回再生"）
 const rankingVideos = [
-  {rank:1, title:"行き先は日本の夏休み🌿長良川を巡る岐阜の鉄道旅｜水のまち郡上八幡、伝統の鵜飼、美濃", views:"260万回再生", url:"https://youtu.be/Kpad7SvrMvA?si=G-zYMlp_FilmzJAv"},
-  {rank:2, title:"心に残る、あの夏へ。山陰の城下町、津和野で見つけた日本の夏｜島根を巡る鉄道旅｜有福温泉", views:"220万回再生", url:"https://youtu.be/URTTB81Wn78?si=cdGRDhLCqYRW4Ub0"},
-  {rank:3, title:"台湾てこんなに楽しい！１日で台北を遊び尽くす方法🇹🇼今なら２万円貰って格安旅行", views:"217万回再生", url:"https://youtu.be/KvNzyiciJfY?si=L-4Dn9coMQ0NEGlu"},
+  {rank:1, title:"行き先は日本の夏休み🌿長良川を巡る岐阜の鉄道旅｜水のまち郡上八幡、伝統の鵜飼、美濃", views:"261万回再生", url:"https://youtu.be/Kpad7SvrMvA?si=G-zYMlp_FilmzJAv"},
+  {rank:2, title:"心に残る、あの夏へ。山陰の城下町、津和野で見つけた日本の夏｜島根を巡る鉄道旅｜有福温泉", views:"226万回再生", url:"https://youtu.be/URTTB81Wn78?si=cdGRDhLCqYRW4Ub0"},
+  {rank:3, title:"台湾てこんなに楽しい！１日で台北を遊び尽くす方法🇹🇼今なら２万円貰って格安旅行", views:"218万回再生", url:"https://youtu.be/KvNzyiciJfY?si=L-4Dn9coMQ0NEGlu"},
 ];
 
 /* ---------- おすすめ動画（横スクロールカルーセル） ----------
@@ -222,7 +222,10 @@ const prefectures = [
   ]},
   {name:"大阪府", region:"kinki", videos:[{title:"【 大阪観光 】定番グルメから穴場スポットまで全部盛りの１泊２日｜道頓堀｜大阪城｜富田林", url:"https://youtu.be/GPTN07dUzv4?si=lcwjTfsglAsz7hr1"}]},
   {name:"兵庫県", region:"kinki", videos:[{title:"秋の兵庫を縦断する旅🍁 天空の城と城崎温泉を目指して｜竹田城跡・姫路城", url:"https://youtu.be/un5qfRREwBE?si=1XFcmDgxvOTahB70"}]},
-  {name:"奈良県", region:"kinki", videos:[{title:"紅葉の奈良🍁1日で巡る奈良グルメと観光スポット｜東大寺｜奈良公園", url:"https://youtu.be/G5e1LqoiZjc?si=XMEcLrodMH2r_4q7"}]},
+  {name:"奈良県", region:"kinki", videos:[
+     {title:"紅葉の奈良🍁1日で巡る奈良グルメと観光スポット｜東大寺｜奈良公園", url:"https://youtu.be/G5e1LqoiZjc?si=XMEcLrodMH2r_4q7", thumb:""},
+     {title:"日本最古の道を旅する。世界遺産・飛鳥と江戸の町へ｜奈良｜山の辺の道", url:"https://youtu.be/HODdwJid6l0?si=qDr58XwI7yJKC894", thumb:""}
+  ]},
   {name:"和歌山県", region:"kinki", videos:[]},
   {name:"鳥取県", region:"chugoku", videos:[{title:"時が止まる夏、鳥取へ｜白壁の町・倉吉から、青い日本海と鳥取砂丘へ", url:"https://youtu.be/WNy-yJb632U?si=b_gy4E8LkSNEu0NL"}]},
   {name:"島根県", region:"chugoku", videos:[
@@ -288,7 +291,7 @@ const countries = [
   {name:"マレーシア", continent:"asia", videos:[]},
   {name:"シンガポール", continent:"asia", videos:[{title:"シンガポール観光と絶品グルメを2日間で満喫する旅🇸🇬セントーサ島｜マリーナベイサンズ", url:"https://youtu.be/cu5CIdIVsdc?si=8Tj2ZvYS4XyPv1BE"}]},
   {name:"インド", continent:"asia", videos:[]},
-  {name:"ネパール", continent:"asia", videos:[]},
+  {name:"マレーシア", continent:"asia", videos:[{title:"[ซับไทย]弾丸トラベラー㏌クアラルンプール คนญี่ปุ่นไปเที่ยวประเทศมาเลเซีย", url:"https://youtu.be/xe8O_KK2tF8?si=xuJ57opobpvYrs0k"}]},
   {name:"ラオス", continent:"asia", videos:[{title:"🇱🇦ラオスVLOG // ヴァンビエン", url:"https://youtu.be/6H-JhC5oZFY?si=kK8BBdT4fOQ456ao"}]},
   {name:"スリランカ", continent:"asia", videos:[{title:"紅茶鉄道で巡るスリランカ絶景旅🇱🇰世界遺産シギリヤロック｜聖地キャンディ｜要塞都市ゴール｜コロンボ", url:"https://youtu.be/oyQrGEdmGeg?si=fsDEeiB-8nft8Jw7"}]},
   {name:"モンゴル", continent:"asia", videos:[]},
