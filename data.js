@@ -79,57 +79,52 @@ const taiwanFeature = {
 // 好きな表記でOK（例: "105万人" "418本"）
 // asOf：数字を確認した日付。サイトに「○○時点」と表示されます（更新したらここも書き換えてください）
 const channelStats = {
-  subscribers: "105万人",
-  videoCount: "420本",
-  asOf: "2026年11月07日"
+  subscribers: "106万人",
+  videoCount: "423本",
+  asOf: "2026年11月29日"
 };
 
 /* ---------- 再生数ランキング TOP3 ---------- */
 // views も好きな表記でOK（例: "120万回再生"）
 const rankingVideos = [
-  {rank:1, title:"行き先は日本の夏休み🌿長良川を巡る岐阜の鉄道旅｜水のまち郡上八幡、伝統の鵜飼、美濃", views:"261万回再生", url:"https://youtu.be/Kpad7SvrMvA?si=G-zYMlp_FilmzJAv"},
-  {rank:2, title:"心に残る、あの夏へ。山陰の城下町、津和野で見つけた日本の夏｜島根を巡る鉄道旅｜有福温泉", views:"226万回再生", url:"https://youtu.be/URTTB81Wn78?si=cdGRDhLCqYRW4Ub0"},
-  {rank:3, title:"台湾てこんなに楽しい！１日で台北を遊び尽くす方法🇹🇼今なら２万円貰って格安旅行", views:"218万回再生", url:"https://youtu.be/KvNzyiciJfY?si=L-4Dn9coMQ0NEGlu"},
+  {rank:1, title:"行き先は日本の夏休み🌿長良川を巡る岐阜の鉄道旅｜水のまち郡上八幡、伝統の鵜飼、美濃", views:"263万回再生", url:"https://youtu.be/Kpad7SvrMvA?si=G-zYMlp_FilmzJAv"},
+  {rank:2, title:"心に残る、あの夏へ。山陰の城下町、津和野で見つけた日本の夏｜島根を巡る鉄道旅｜有福温泉", views:"230万回再生", url:"https://youtu.be/URTTB81Wn78?si=cdGRDhLCqYRW4Ub0"},
+  {rank:3, title:"台湾てこんなに楽しい！１日で台北を遊び尽くす方法🇹🇼今なら２万円貰って格安旅行", views:"220万回再生", url:"https://youtu.be/KvNzyiciJfY?si=L-4Dn9coMQ0NEGlu"},
 ];
 
 /* ---------- おすすめ動画（横スクロールカルーセル） ----------
    同じ動画を2回書かなくても、最後まで行くと自動で最初に戻ってループします */
 const recommendedVideos = [
-  {title:"時が止まる600年の宿と紅葉の松島・仙台、2泊3日の大人旅｜鎌先温泉｜宮城旅行", url:"https://youtu.be/Q136JTVBJnc?si=jcsl5gIQRNutDXYp"},
+  {title:"冬の山形を巡る旅❄️美しい日本の冬と温泉を味わう1泊2日｜銀山温泉｜山寺", url:"https://youtu.be/2uk1Cv0jNzo?si=XrUo_RdG7Gl9aVXx"},
+  {title:"鉄道で巡る冬の長野❄️1泊2日の癒し温泉旅行｜地獄谷温泉｜湯田中｜小布施｜善光寺", url:"https://youtu.be/mAFECx4XWrk?si=GV2tf3VcCTNB42RS"},
+  {title:"古き良き日本の冬へ❄️飛騨高山と白川郷を巡る、２泊３日の冬の岐阜旅", url:"https://youtu.be/tPTFTmVdQJQ?si=7QYUSaofVoxxH8F6"},
+  {title:"1泊2日の京都旅行❄️雪の金閣寺と幻の天ガニを求めて｜京丹後｜天橋立", url:"https://youtu.be/gazFnegU6yY?si=rgVQy_zeBuN8oWd8"},
+  {title:"冬の北海道｜富良野線で巡る、白銀の美瑛・富良野・旭川 2泊3日の旅", url:"https://youtu.be/6fL9aDhAlzs?si=ypco9uvTMOx3vLYi"},
+  {title:"美しき富山の冬、童話の世界へ❄️雪深い隠れ里と絶景を巡る旅｜雨晴海岸｜氷見｜相倉合掌造り集落｜高岡", url:"https://youtu.be/t9U8QfOxMMw?si=gxMeQ9oKTYZxBYbe"},
+  {title:"冬の岐阜旅！郡上八幡と下呂温泉", url:"https://youtu.be/ih_LDWO2Wi8?si=i4b0Tw19jkVd_Eaw"},
+  {title:"冬の秋田❄️幻想的なかまくら祭りと憧れの秘湯「鶴の湯」を巡る旅", url:"https://youtu.be/MWIhng67IjA?si=W2tidJ3W6n4ijZDo"},
+
+   
+  //秋
+  /*{title:"時が止まる600年の宿と紅葉の松島・仙台、2泊3日の大人旅｜鎌先温泉｜宮城旅行", url:"https://youtu.be/Q136JTVBJnc?si=jcsl5gIQRNutDXYp"},
   {title:"秋の兵庫を縦断する旅🍁 天空の城と城崎温泉を目指して｜竹田城跡・姫路城", url:"https://youtu.be/un5qfRREwBE?si=O9qTsZE57CQqlNwp"},
   {title:"韓国旅行🇰🇷紅葉のソウル人気スポットと韓国グルメ9選｜南大門市場｜聖水洞｜昌徳宮｜ロッテマート", url:"https://youtu.be/2AIcXuzvEuM?si=NEMmgIvuGhQcXXzt"},
   {title:"紅葉の奈良🍁1日で巡る奈良グルメと観光スポット｜東大寺｜奈良公園", url:"https://youtu.be/G5e1LqoiZjc?si=IeoDw5IHz6osgsnb"},
   {title:"そうだ、ベストシーズンの京都行こう🍁2泊3日でめぐる秋の京都旅行", url:"https://youtu.be/N3AH0-6F5iA?si=dvPK7dTY0OiuS-dn"},
   {title:"美しき日本の原風景へ🌾秋の飛騨地方を巡る2泊3日の旅｜白川郷｜飛騨古川｜飛騨小坂", url:"https://youtu.be/ATWu-0gFKYY?si=bfwPIiwtwg5SQLu5"},
   {title:"会津鉄道で巡る1泊2日🍁ぶらり途中下車の旅、美しい日本の秋と絶品グルメ｜大内宿｜芦ノ牧温泉｜会津若松｜福島県", url:"https://youtu.be/zTpXlhjKW5Q?si=5Wz6rKs4jIUxK6rn"},
-  {title:"日光を楽しみ尽くす黄金ルート🍁奥日光で癒される1泊2日の旅｜日光東照宮｜中禅寺湖｜戦場ヶ原｜栃木県", url:"https://youtu.be/U1ug4tCXQ5I?si=2h54SMWqt2kZIY_t"},
-  {title:"時が止まる600年の宿と紅葉の松島・仙台、2泊3日の大人旅｜鎌先温泉｜宮城旅行", url:"https://youtu.be/Q136JTVBJnc?si=jcsl5gIQRNutDXYp"},
-  {title:"秋の兵庫を縦断する旅🍁 天空の城と城崎温泉を目指して｜竹田城跡・姫路城", url:"https://youtu.be/un5qfRREwBE?si=O9qTsZE57CQqlNwp"},
-  {title:"韓国旅行🇰🇷紅葉のソウル人気スポットと韓国グルメ9選｜南大門市場｜聖水洞｜昌徳宮｜ロッテマート", url:"https://youtu.be/2AIcXuzvEuM?si=NEMmgIvuGhQcXXzt"},
-  {title:"紅葉の奈良🍁1日で巡る奈良グルメと観光スポット｜東大寺｜奈良公園", url:"https://youtu.be/G5e1LqoiZjc?si=IeoDw5IHz6osgsnb"},
-  {title:"そうだ、ベストシーズンの京都行こう🍁2泊3日でめぐる秋の京都旅行", url:"https://youtu.be/N3AH0-6F5iA?si=dvPK7dTY0OiuS-dn"},
-  {title:"美しき日本の原風景へ🌾秋の飛騨地方を巡る2泊3日の旅｜白川郷｜飛騨古川｜飛騨小坂", url:"https://youtu.be/ATWu-0gFKYY?si=bfwPIiwtwg5SQLu5"},
-  {title:"会津鉄道で巡る1泊2日🍁ぶらり途中下車の旅、美しい日本の秋と絶品グルメ｜大内宿｜芦ノ牧温泉｜会津若松｜福島県", url:"https://youtu.be/zTpXlhjKW5Q?si=5Wz6rKs4jIUxK6rn"},
-  {title:"日光を楽しみ尽くす黄金ルート🍁奥日光で癒される1泊2日の旅｜日光東照宮｜中禅寺湖｜戦場ヶ原｜栃木県", url:"https://youtu.be/U1ug4tCXQ5I?si=2h54SMWqt2kZIY_t"},
-  {title:"時が止まる600年の宿と紅葉の松島・仙台、2泊3日の大人旅｜鎌先温泉｜宮城旅行", url:"https://youtu.be/Q136JTVBJnc?si=jcsl5gIQRNutDXYp"},
-  {title:"秋の兵庫を縦断する旅🍁 天空の城と城崎温泉を目指して｜竹田城跡・姫路城", url:"https://youtu.be/un5qfRREwBE?si=O9qTsZE57CQqlNwp"},
-  {title:"韓国旅行🇰🇷紅葉のソウル人気スポットと韓国グルメ9選｜南大門市場｜聖水洞｜昌徳宮｜ロッテマート", url:"https://youtu.be/2AIcXuzvEuM?si=NEMmgIvuGhQcXXzt"},
-  {title:"紅葉の奈良🍁1日で巡る奈良グルメと観光スポット｜東大寺｜奈良公園", url:"https://youtu.be/G5e1LqoiZjc?si=IeoDw5IHz6osgsnb"},
-  {title:"そうだ、ベストシーズンの京都行こう🍁2泊3日でめぐる秋の京都旅行", url:"https://youtu.be/N3AH0-6F5iA?si=dvPK7dTY0OiuS-dn"},
-  {title:"美しき日本の原風景へ🌾秋の飛騨地方を巡る2泊3日の旅｜白川郷｜飛騨古川｜飛騨小坂", url:"https://youtu.be/ATWu-0gFKYY?si=bfwPIiwtwg5SQLu5"},
-  {title:"会津鉄道で巡る1泊2日🍁ぶらり途中下車の旅、美しい日本の秋と絶品グルメ｜大内宿｜芦ノ牧温泉｜会津若松｜福島県", url:"https://youtu.be/zTpXlhjKW5Q?si=5Wz6rKs4jIUxK6rn"},
-  {title:"日光を楽しみ尽くす黄金ルート🍁奥日光で癒される1泊2日の旅｜日光東照宮｜中禅寺湖｜戦場ヶ原｜栃木県", url:"https://youtu.be/U1ug4tCXQ5I?si=2h54SMWqt2kZIY_t"},
+  {title:"日光を楽しみ尽くす黄金ルート🍁奥日光で癒される1泊2日の旅｜日光東照宮｜中禅寺湖｜戦場ヶ原｜栃木県", url:"https://youtu.be/U1ug4tCXQ5I?si=2h54SMWqt2kZIY_t"},*/
 ];
 
 /* ---------- Instagram 最近の投稿（何件でもOK） ---------- */
 // url には投稿ページのURL（https://www.instagram.com/p/XXXXXXXXX/ の形）を入れてください
 const instagramPosts = [
+  {url:"https://www.instagram.com/p/Df6w8y6E-xB/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA=="},
+  {url:"https://www.instagram.com/p/DfmdW1Dk9Lz/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA=="},
   {url:"https://www.instagram.com/p/DdyTB5kE6xA/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
   {url:"https://www.instagram.com/p/Dc8KXbYE1hb/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
   {url:"https://www.instagram.com/p/DcVIzVkE8_o/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
   {url:"https://www.instagram.com/p/DbiNSH3E-V7/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
-  {url:"https://www.instagram.com/p/DZi0AB4z3Fw/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
-  {url:"https://www.instagram.com/p/DX_oE9Jk5mc/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="},
 ];
 
 /* ---------- note ---------- */
@@ -229,6 +224,7 @@ const prefectures = [
   {name:"和歌山県", region:"kinki", videos:[]},
   {name:"鳥取県", region:"chugoku", videos:[{title:"時が止まる夏、鳥取へ｜白壁の町・倉吉から、青い日本海と鳥取砂丘へ", url:"https://youtu.be/WNy-yJb632U?si=b_gy4E8LkSNEu0NL"}]},
   {name:"島根県", region:"chugoku", videos:[
+    {title:"どこか懐かしい日本へ｜港町・美保関から水の都・松江への旅｜島根", url:"https://youtu.be/tmFYb5O0a-k?si=P9SVpDGoUp74wOjz", thumb:""}, 
     {title:"心に残る、あの夏へ。山陰の城下町、津和野で見つけた日本の夏｜島根を巡る鉄道旅｜有福温泉", url:"https://youtu.be/URTTB81Wn78?si=L-gjJm2uwVDlRLju", thumb:""},
     {title:"【 島根旅行 】伝統と温泉を満喫する1泊2日｜石見銀山｜石見神楽｜温泉津温泉", url:"https://youtu.be/3DrYWgzRJXg?si=iVlz69A16KP1hpoY", thumb:""}
   ]},
@@ -268,6 +264,7 @@ const CONTINENTS = [
 //{title:"", url:""}
 const countries = [
   {name:"韓国", continent:"asia", videos:[
+    {title:"韓国の古都と伝統の村を旅する｜慶州・安東、幻想的な火祭りの夜", url:"https://youtu.be/nM1knQFYKy0?si=GLdYMbxUCMAAIEIL", thumb:""},
     {title:"🇰🇷ソウルの可愛い街で見つけた韓牛のおすすめレストラン", url:"https://youtu.be/wirPDYHW1HQ?si=ju47sGW3rjEXKLux", thumb:""},
     {title:"韓国旅行🇰🇷紅葉のソウル人気スポットと韓国グルメ9選｜南大門市場｜聖水洞｜昌徳宮｜ロッテマート", url:"https://youtu.be/2AIcXuzvEuM?si=Pa0c4FkwsMb36oZF", thumb:""},
     {title:"韓国旅行🇰🇷鉄道で巡る東海岸、途中下車の旅。こんな韓国知らなかった｜江原道・江陵", url:"https://youtu.be/U01etibo81o?si=dL5lLVWIJRdT9WXT", thumb:""},
