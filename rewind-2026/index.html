@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REWIND 2026 ─ Maibaru Travel の一年をふりかえる（非公式ファンサイト）</title>
+<meta name="description" content="Maibaru Travel が2026年に公開した16本の旅を、日本地図と地球儀でたどる非公式ファンページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@600&family=Outfit:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   色と文字
+   ========================================================= */
+:root{
+  --paper:#f1e8d6;  --paper2:#e6d9bf;  --card:#faf5ea;
+  --ink:#1d1b17;    --muted:#6b6457;
+  --red:#d9472b;    --blue:#2c56c9;    --yellow:#efb02a;  --green:#5f6d2c;
+  --night:#0d1226;  --night2:#1c2552;  --dark:#17181d;    --dark2:#23242b;
+  --fd:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  --fe:"Outfit","Zen Kaku Gothic New",sans-serif;
+  --fb:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --fh:"Klee One","Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--fb);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+
+/* =========================================================
+   上のバー
+   ========================================================= */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;height:62px;display:flex;align-items:center;gap:14px;padding:0 24px;color:var(--paper);border-bottom:2px solid transparent}
+.top.solid{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px var(--fe);letter-spacing:.2em;white-space:nowrap}
+.top .logo a{text-decoration:none}
+.top .logo .home{border-bottom:2px solid transparent;transition:border-color .2s}
+.top .logo .home:hover,.top .logo .home:focus-visible{border-color:currentColor}
+.top .logo b{font-weight:700;background:var(--red);color:var(--paper);padding:3px 10px 3px 12px;border-radius:999px;letter-spacing:.14em;font-size:13px}
+.top .badge{font-size:11px;border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;opacity:.8;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{font:700 13px var(--fe);letter-spacing:.18em;text-decoration:none;padding:6px 12px;border-radius:999px;transition:background .2s,color .2s}
+.top nav a:hover{background:var(--yellow);color:var(--ink)}
+
+/* =========================================================
+   1. ヒーロー（星空・動かない）
+   ========================================================= */
+#hero{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:var(--paper);display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--ink)}
+#stars{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;text-align:center;padding:110px 20px 120px}
+.kick{font:700 13px var(--fe);letter-spacing:.42em}
+#hero .kick{color:var(--yellow)}
+.year{display:flex;justify-content:center;margin-top:18px;font:900 clamp(118px,24vw,330px)/.86 var(--fe);letter-spacing:-.02em}
+.year span:nth-child(1){color:var(--yellow)}
+.year span:nth-child(2){color:var(--red)}
+.year span:nth-child(3){color:#7d9cf0}
+.year span:nth-child(4){color:var(--paper)}
+#hero h1{margin-top:26px;font:400 clamp(26px,4vw,46px)/1.4 var(--fd);letter-spacing:.08em}
+#hero .sub{margin-top:12px;font-size:15px;letter-spacing:.1em;color:#cfd4e6}
+#hero .down{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:700 12px var(--fe);letter-spacing:.4em;color:#cfd4e6;text-decoration:none}
+
+/* =========================================================
+   見出し（番号つき）
+   ========================================================= */
+.sec{padding:120px 0 100px;scroll-margin-top:40px}
+.sh{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.sh .no{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);font:900 40px var(--fe)}
+.sh .en{font:700 13px var(--fe);letter-spacing:.4em;color:var(--muted)}
+.sh h2{font:400 clamp(30px,4.6vw,56px)/1.25 var(--fd);letter-spacing:.04em;margin-top:6px}
+.lead{margin-top:20px;max-width:680px;font-size:16px;color:var(--muted)}
+.hand{font-family:var(--fh);font-weight:600}
+
+/* =========================================================
+   2. 数字
+   ========================================================= */
+.tiles{margin-top:50px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:26px;padding:26px 24px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:6px 6px 0 var(--ink)}
+.tile .n{position:relative;font:900 clamp(78px,8.6vw,124px)/.9 var(--fe);letter-spacing:-.02em}
+.tile .n small{font:700 .26em var(--fb);letter-spacing:.04em;margin-left:6px}
+.tile b{position:relative;display:block;margin-top:14px;font-size:16px;letter-spacing:.08em}
+.tile span{position:relative;display:block;margin-top:4px;font-size:13px;line-height:1.7;opacity:.85}
+.tile::before{content:"";position:absolute}
+.t1{background:var(--yellow)}
+.t1::before{right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+.t2{background:var(--blue);color:var(--paper);border-radius:26px 110px 26px 26px}
+.t2::before{left:24px;top:24px;width:90px;height:45px;border-radius:90px 90px 0 0;background:var(--yellow);border:2px solid var(--ink)}
+.t3{background:var(--red);color:var(--paper)}
+.t3::before{right:-2px;top:-2px;width:120px;height:120px;border-radius:0 0 0 120px;background:var(--paper);border:2px solid var(--ink)}
+.t4 .n{white-space:nowrap}
+.t4 .n small{font-size:.2em;margin-left:4px}
+.t4{background:var(--green);color:var(--paper);border-radius:110px 26px 26px 26px}
+.t4::before{right:26px;top:26px;width:70px;height:70px;background:var(--paper);border:2px solid var(--ink);transform:rotate(45deg)}
+/* 5枚目：横長（地球の距離） */
+.t5{grid-column:1/-1;min-height:230px;background:var(--card);padding-right:min(380px,38%);border-radius:26px 26px 140px 26px}
+.t5::before{right:80px;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;background:var(--blue);border:2px solid var(--ink)}
+.t5::after{content:"";position:absolute;right:270px;top:40px;width:56px;height:56px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+/* メンバー限定をのぞいていることのお知らせ */
+.mnote{margin-top:30px;display:flex;align-items:center;gap:14px;max-width:860px;padding:14px 20px 14px 14px;border:2px solid var(--ink);border-radius:18px;background:var(--card);font-size:14.5px;line-height:1.8;box-shadow:4px 4px 0 var(--ink)}
+.mnote .tag{flex:none;background:var(--red);color:var(--paper);font-weight:700;font-size:13px;letter-spacing:.1em;padding:6px 14px;border-radius:999px;border:2px solid var(--ink)}
+.mnote b{color:var(--red)}
+#hero .sub small{font-size:13px;opacity:.85}
+.fn{margin-top:26px;font-size:13px;color:var(--muted)}
+
+/* =========================================================
+   3. 日本（地図をたどる）
+   ========================================================= */
+#japan{border-top:2px solid var(--ink)}
+.route{margin-top:56px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px;align-items:start}
+.mapbox{position:sticky;top:86px;height:calc(100vh - 112px);height:calc(100svh - 112px);border:2px solid var(--ink);border-radius:30px;background:var(--paper2);padding:22px 22px 14px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.mapcap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-height:58px}
+.mapcap .mc-no{font:700 14px var(--fe);letter-spacing:.24em;background:var(--ink);color:var(--paper);padding:3px 12px;border-radius:999px}
+.mapcap .mc-name{font:400 clamp(26px,3vw,38px)/1.2 var(--fd)}
+.mapcap .mc-date{font:700 14px var(--fe);letter-spacing:.18em;color:var(--muted)}
+#jpmap{flex:1;min-height:0;width:100%}
+#jpmap .land{fill:var(--card);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+#jpmap .ghost{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 5;opacity:.35}
+#jpmap .seg{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1)}
+#jpmap .seg.on{stroke-dashoffset:0}
+#jpmap .pin{cursor:pointer}
+#jpmap .pin .c{fill:var(--card);stroke:var(--ink);stroke-width:2;transition:fill .3s}
+#jpmap .pin.v .c{fill:var(--ink)}
+#jpmap .pin.now .c{fill:var(--red)}
+#jpmap .pin .ring{fill:none;stroke:var(--red);stroke-width:2;opacity:0}
+#jpmap .pin.now .ring{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{r:6px;opacity:.9}100%{r:22px;opacity:0}}
+#jpmap .pin text{font:700 12px var(--fb);fill:var(--muted);paint-order:stroke;stroke:var(--paper2);stroke-width:4px;stroke-linejoin:round}
+#jpmap .pin.v text{fill:var(--ink)}
+#jpmap .pin.now text{fill:var(--red);font-size:14px}
+.maphint{font-size:12px;color:var(--muted);text-align:right}
+
+.trips{display:flex;flex-direction:column;gap:60px;padding-bottom:18vh}
+.trip{scroll-margin-top:90px;background:var(--card);border:2px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.band{display:flex;gap:16px;align-items:center;padding:12px 22px;background:var(--c);color:var(--bc,var(--paper));border-bottom:2px solid var(--ink);font:700 14px var(--fe);letter-spacing:.18em}
+.band .len{margin-left:auto}
+.tb{position:relative;padding:24px 26px 26px}
+.ill{float:right;width:118px;height:118px;object-fit:cover;margin:-4px -4px 10px 16px;border:2px solid var(--ink);border-radius:50%;background:var(--paper2)}
+.tb h3{font:400 clamp(34px,4vw,50px)/1.15 var(--fd);letter-spacing:.04em}
+.tb .area{margin-top:6px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.tb .note{margin-top:16px;font-size:15.5px;line-height:2}
+.chips{clear:both;display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips li{font-size:13px;padding:3px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper)}
+.vt{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7}
+.vt a{color:var(--ink);font-weight:700;white-space:nowrap}
+
+/* プレーヤー：サムネイルを押すと、その場で YouTube の埋め込みに切りかわる */
+/* min-height：YouTubeの規定（プレーヤーは200×200px以上）。スマホで幅が狭くても高さ200pxを保つ */
+.player{position:relative;margin-top:20px;aspect-ratio:16/9;min-height:200px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#000}
+.player .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+.player img{width:100%;height:100%;object-fit:cover}
+.player .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--red);border:2px solid var(--ink);display:grid;place-items:center;transition:transform .2s}
+.player .play::before{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--paper);margin-left:5px}
+.player .poster:hover .play,.player .poster:focus-visible .play{transform:scale(1.08)}
+.player .dur{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--paper);font:700 13px var(--fe);letter-spacing:.06em}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* =========================================================
+   4. 世界（地球儀）
+   ========================================================= */
+#world{background:var(--dark);color:var(--paper);border-top:2px solid var(--ink)}
+#world .sh .no{background:var(--blue);color:var(--paper);border-color:var(--paper)}
+#world .sh .en,#world .lead{color:#b9b2a3}
+.globebox{position:sticky;top:86px;height:calc(100vh - 112px);height:calc(100svh - 112px);border:2px solid #4a4a52;border-radius:30px;background:radial-gradient(circle at 50% 45%,#262a3a,#15161b 70%);overflow:hidden}
+#globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gcap{position:absolute;left:22px;top:20px;right:22px;z-index:2;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;pointer-events:none}
+.gcap .mc-no{font:700 14px var(--fe);letter-spacing:.24em;background:var(--yellow);color:var(--ink);padding:3px 12px;border-radius:999px}
+.gcap .mc-name{font:400 clamp(24px,2.8vw,36px)/1.2 var(--fd)}
+.gcap .mc-date{font:700 14px var(--fe);letter-spacing:.18em;color:#b9b2a3}
+.gnote{position:absolute;left:22px;bottom:16px;z-index:2;font-size:12px;color:#8f8a80}
+.globebox.nogl::after{content:"地球儀を表示できませんでした（ブラウザが3D表示に対応していない可能性があります）";position:absolute;inset:auto 22px 50% 22px;text-align:center;font-size:13px;color:#b9b2a3}
+.wtrip{background:var(--dark2);border-color:#4a4a52;box-shadow:6px 6px 0 var(--yellow)}
+.wimg{position:relative;aspect-ratio:16/8;border-bottom:2px solid #4a4a52;overflow:hidden}
+.wimg img{width:100%;height:100%;object-fit:cover}
+.wimg.noimg{aspect-ratio:16/5;background:var(--red)}   /* 画像がまだ無いときは赤い帯にする */
+.wimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.wimg .wt{position:absolute;left:24px;right:24px;bottom:18px;z-index:1}
+.wimg .wt small{display:block;font:700 13px var(--fe);letter-spacing:.3em;color:var(--yellow)}
+.wimg .wt h3{font:400 clamp(30px,3.6vw,46px)/1.2 var(--fd);color:#fff;letter-spacing:.04em}
+.wtrip .band{background:var(--c);color:var(--bc,var(--paper));border-color:#4a4a52}
+.wtrip .area{color:#b9b2a3}
+.wtrip .chips li{background:transparent;border-color:#8f8a80;color:var(--paper)}
+.wtrip .vt{color:#b9b2a3}
+.wtrip .vt a{color:var(--paper)}
+.wtrip .player{border-color:#4a4a52}
+.wlink{display:inline-flex;margin-top:18px;font-weight:700;font-size:14px;color:var(--yellow);text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:2px}
+.wlinks{display:flex;flex-wrap:wrap;gap:4px 22px}
+.wall{margin-top:6px;text-align:center}
+.wall .btn{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+
+/* =========================================================
+   5. 投票
+   ========================================================= */
+.votebox{margin-top:50px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:var(--card)}
+.vb-l{background:var(--yellow);padding:40px 40px 36px;border-right:2px solid var(--ink);position:relative;overflow:hidden}
+.vb-l .big{font:900 clamp(84px,11vw,150px)/.85 var(--fe);letter-spacing:-.02em}
+.vb-l h3{margin-top:18px;font:400 clamp(24px,2.8vw,34px)/1.35 var(--fd)}
+.vb-l p{margin-top:12px;font-size:15px;max-width:460px}
+.vb-l .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.vb-r{padding:36px 34px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.vb-r .vimg{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink);border-radius:20px;margin-bottom:8px}
+.cat{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.cat i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--c);display:grid;place-items:center;font:900 14px var(--fe);font-style:normal;color:var(--paper)}
+.cat b{font-size:16px}
+.cat span{margin-left:auto;font-size:12px;color:var(--muted)}
+.deadline{font-size:13px;color:var(--muted);text-align:right}
+
+/* =========================================================
+   6. ありがとう
+   ========================================================= */
+#thanks{background:var(--green);color:var(--paper);text-align:center;border-top:2px solid var(--ink)}
+#thanks .timg{width:min(360px,70%);aspect-ratio:1;object-fit:cover;margin:0 auto 34px;border:2px solid var(--ink);border-radius:50%;background:var(--paper2)}
+#thanks .big{font:900 clamp(64px,11vw,150px)/.9 var(--fe);letter-spacing:-.01em}
+#thanks .big span{color:var(--yellow)}
+#thanks p{margin:26px auto 0;max-width:560px;font-size:17px;line-height:2.1}
+#thanks .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+#thanks .btn.alt{border-color:var(--paper)}
+#thanks .btn{border-color:var(--paper)}
+
+footer{background:var(--ink);color:#b9b2a3;padding:36px 24px 44px;text-align:center;font-size:12px;line-height:2.1}
+footer b{font:700 12px var(--fe);letter-spacing:.35em;color:var(--paper)}
+
+/* =========================================================
+   スマホ・タブレット
+   ========================================================= */
+@media (max-width:980px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:36px}
+  .mapbox,.globebox{top:64px;z-index:5;height:38vh;height:38svh;padding:12px 14px 8px;border-radius:22px;box-shadow:4px 4px 0 var(--ink)}
+  .globebox{padding:0}
+  .mapcap{min-height:0;gap:10px}
+  .mapcap .mc-name,.gcap .mc-name{font-size:22px}
+  .mapcap .mc-no,.gcap .mc-no{font-size:12px}
+  .maphint{display:none}
+  .gcap{left:14px;top:12px}
+  .gnote{display:none}
+  .trips{gap:36px;padding-bottom:30vh}
+  .votebox{grid-template-columns:minmax(0,1fr)}
+  .vb-l{border-right:0;border-bottom:2px solid var(--ink)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .top{padding:0 16px;gap:8px}
+  .top nav,.top .badge{display:none}
+  .top .logo{font-size:13px;letter-spacing:.12em}
+  .tile .n small{font-size:.3em}
+  .mnote{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .t2::before{transform-origin:top left}
+  .sec{padding:84px 0 70px}
+  .sh{gap:14px}
+  .sh .no{width:64px;height:64px;font-size:26px}
+  .tiles{gap:12px}
+  .tile{min-height:210px;padding:18px 16px;border-radius:20px;box-shadow:4px 4px 0 var(--ink)}
+  .tile .n{font-size:64px}
+  .tile::before{transform:scale(.6);transform-origin:top right}
+  .t4::before{transform:scale(.6) rotate(45deg)}
+  .t5{padding-right:16px;padding-top:150px;border-radius:20px 20px 90px 20px}
+  .t5::before{transform:none;right:auto;left:18px;top:18px;margin-top:0;width:110px;height:110px}
+  .t5{border-radius:20px}
+  .t5::after{right:auto;left:136px;top:22px;width:34px;height:34px}
+  .tb{padding:18px 18px 20px}
+  .ill{width:84px;height:84px}
+  .band{padding:10px 16px;font-size:12px;gap:10px}
+  .trip{box-shadow:4px 4px 0 var(--ink);border-radius:22px}
+  .wtrip{box-shadow:4px 4px 0 var(--yellow)}
+  .vb-l{padding:28px 22px}
+  .vb-r{padding:24px 20px}
+  .cat span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #jpmap .pin.now .ring{animation:none}
+  #jpmap .seg{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="logo"><a class="home" href="../home/index.html" title="ファンサイトのトップへ戻る">MAIBARU TRAVEL</a><a href="#hero"><b>REWIND 2026</b></a></div>
+  <span class="badge">非公式ファンサイト</span>
+  <nav>
+    <a href="#numbers">NUMBERS</a>
+    <a href="#japan">JAPAN</a>
+    <a href="#world">WORLD</a>
+    <a href="#vote">VOTE</a>
+    <a href="#thanks">THANKS</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 1. ヒーロー ============ -->
+<section id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kick">MAIBARU TRAVEL · UNOFFICIAL FAN REWIND</p>
+    <div class="year" aria-label="2026"><span>2</span><span>0</span><span>2</span><span>6</span></div>
+    <h1>旅の一年を、もう一度。</h1>
+    <p class="sub">2026年に公開された16本の旅を、日本地図と地球儀でたどる非公式ファンページ<br><small>（メンバー限定の動画はのぞいています）</small></p>
+  </div>
+  <a class="down" href="#numbers">SCROLL ↓</a>
+</section>
+
+<!-- ============ 2. 数字 ============ -->
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <div class="sh"><span class="no">01</span><div><p class="en">2026 IN NUMBERS</p><h2>数字で見る、2026年の旅。</h2></div></div>
+    <p class="mnote"><span class="tag">ご注意</span><span><b>メンバー限定の動画は入っていません。</b>このページの本数・距離・地図・動画は、だれでも見られる一般公開の動画だけで数えています。</span></p>
+    <div class="tiles">
+      <div class="tile t1"><div class="n">16<small>本</small></div><b>旅の動画</b><span>国内11本・海外5本<br>※メンバー限定はのぞく</span></div>
+      <div class="tile t2"><div class="n">11<small>道府県</small></div><b>日本の旅先</b><span>北は北海道、南は沖縄まで</span></div>
+      <div class="tile t3"><div class="n">9<small>か国</small></div><b>海外の旅先</b><span>ケニア・デンマーク・ノルウェー・スウェーデン・スイス・フランス・イタリア・ポルトガル・韓国</span></div>
+      <div class="tile t4"><div class="n">9<small>時間28分</small></div><b>全部見ると</b><span>16本の再生時間を合計</span></div>
+      <div class="tile t5"><div class="n">2.4<small>周</small></div><b>地球をまわった距離</b><span>東京から16の旅先へ往復した距離（直線）の合計は、約9万6,500km。海外の5本だけで、地球約2.1周分です。</span></div>
+    </div>
+    <p class="fn">※ 2026年1月〜11月に公開された動画（メンバー限定動画をのぞく）を、各動画の概要欄と再生時間から数えました。<br>※ 距離は、東京と旅先（北欧・スイス・ポルトガルは着いた街と帰った街）を地図上のまっすぐな線で結んだもの。旅先での移動はふくまず、実際の飛行ルートはもっと長くなります。地球1周＝約4万kmで計算。</p>
+  </div>
+</section>
+
+<!-- ============ 3. 日本 ============ -->
+<section class="sec" id="japan">
+  <div class="wrap">
+    <div class="sh"><span class="no">02</span><div><p class="en">JAPAN ROUTE</p><h2>日本をめぐる、11の旅。</h2></div></div>
+    <p class="lead">公開された順に、地図の上を進みます。それぞれの旅の動画は、このページの中で再生できます。</p>
+    <div class="route">
+      <div class="mapbox">
+        <div class="mapcap"><span class="mc-no" id="jpNo">START</span><span class="mc-name" id="jpName">日本の旅へ</span><span class="mc-date" id="jpDate"></span></div>
+        <svg id="jpmap" viewBox="0 0 487 615" preserveAspectRatio="xMidYMid meet" role="img" aria-label="日本地図と、2026年の旅先"></svg>
+        <p class="maphint">地図の点を押すと、その旅へ移動します</p>
+      </div>
+      <div class="trips" id="jpTrips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 世界 ============ -->
+<section class="sec" id="world">
+  <div class="wrap">
+    <div class="sh"><span class="no">03</span><div><p class="en">AROUND THE WORLD</p><h2>そして、海の向こうへ。5つの旅。</h2></div></div>
+    <p class="lead">日本から、アフリカ・北欧・アルプス・ユーラシアの西の果て、そしてお隣の韓国へ。スクロールすると、地球儀が次の旅先へ回ります。</p>
+    <div class="route">
+      <div class="globebox" id="globeBox">
+        <canvas id="globe" aria-label="地球儀と、2026年の海外の旅先"></canvas>
+        <div class="gcap"><span class="mc-no" id="wNo">FROM</span><span class="mc-name" id="wName">日本から</span><span class="mc-date" id="wDate"></span></div>
+        <p class="gnote">線は日本から旅先へ。点は旅のおもな場所です。</p>
+      </div>
+      <div class="trips" id="wTrips"></div>
+    </div>
+    <p class="wall"><a class="btn" href="../world/index.html">海外の旅のページ（WORLD GATE）へ →</a></p>
+  </div>
+</section>
+
+<!-- ============ 5. 投票 ============ -->
+<section class="sec" id="vote">
+  <div class="wrap">
+    <div class="sh"><span class="no">04</span><div><p class="en">FAN VOTE 2026</p><h2>あなたの一票で、今年のベストを。</h2></div></div>
+    <div class="votebox">
+      <div class="vb-l">
+        <div class="big">VOTE</div>
+        <h3>2026 ファン投票、受付中。</h3>
+        <p>2026年の旅の動画から、いちばん好きな旅を選んでください。投票ページでは、サムネイルを押してそのまま動画も見られます。</p>
+        <div class="row">
+          <a class="btn" href="vote-2026.html">投票する →</a>
+          <a class="btn alt" href="vote-2026-results.html">いまの結果を見る</a>
+        </div>
+      </div>
+      <div class="vb-r">
+        <img class="vimg" src="img/vote.png" alt="" onerror="this.remove()">
+        <div class="cat" style="--c:var(--blue)"><i>01</i><b>海外部門</b><span>いちばん好きな海外の旅</span></div>
+        <div class="cat" style="--c:var(--red)"><i>02</i><b>国内部門</b><span>いちばん好きな国内の旅</span></div>
+        <div class="cat" style="--c:var(--green)"><i>03</i><b>サムネイル部門</b><span>いちばん好きなサムネイル</span></div>
+        <p class="deadline">締め切り：2026年12月31日（木）23:59</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ありがとう ============ -->
+<section class="sec" id="thanks">
+  <div class="wrap">
+    <img class="timg" src="img/thanks.png" alt="" onerror="this.remove()">
+    <div class="big">THANK YOU<br><span>2026</span></div>
+    <p>Maibaru Travel のおふたりへ。<br>今年もたくさんの景色を、ありがとうございました。<br>2027年の旅も、楽しみにしています。</p>
+    <div class="row">
+      <a class="btn alt" href="https://www.youtube.com/@maibaru" target="_blank" rel="noopener">YouTubeチャンネルへ ↗</a>
+      <a class="btn" href="../home/index.html">ファンサイトのトップへ</a>
+      <a class="btn" href="#hero">いちばん上へ ↑</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>UNOFFICIAL FAN SITE</b><br>
+  このページは、ファンが個人で作った<strong>非公式</strong>のふりかえりページです。Maibaru Travel ご本人・運営とは関係ありません。<br>
+  このホームページは削除される可能性があります。<br>
+  動画とサムネイルの著作権は Maibaru Travel に帰属します。動画は YouTube の埋め込みプレーヤーで表示しています（YouTube・Google LLC とは関係ありません）。<br>
+  日本地図・地球儀の陸地：Natural Earth（パブリックドメイン）／海外の風景画像・イラスト：サイト管理人が Google Gemini で生成／フォント：Google Fonts（SIL Open Font License）<br>
+  動画を再生すると <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> が適用されます。／<a href="../home/privacy.html">プライバシーポリシー</a>
+</footer>
+
+<script>
+/* =========================================================
+   データ（2026年に公開された旅・メンバー限定をのぞく）
+   内容は各動画の概要欄・チャプターから書いています（2026年11月20日に確認）
+   ========================================================= */
+const JP = {"w": 486.9, "h": 615.0, "thai": "M167.2,293.9L166.2,295.0L164.1,294.6L162.9,293.0L163.3,291.2L165.5,289.8L167.5,292.6L167.2,293.9ZM288.4,245.3L286.1,245.4L286.9,244.4L287.0,243.1L287.8,240.9L286.0,240.2L286.1,237.7L287.5,235.2L291.3,231.3L292.2,230.5L292.4,232.2L291.3,236.3L291.0,237.7L294.0,238.0L292.0,242.9L288.4,245.3ZM205.3,351.3L202.6,353.9L200.4,353.7L199.2,352.6L198.9,351.2L201.1,349.0L202.9,345.8L204.6,344.4L206.0,343.6L204.7,348.1L205.3,351.3ZM100.4,472.1L97.6,472.7L96.1,472.1L94.7,468.4L97.3,466.0L100.9,468.3L101.6,469.0L100.4,472.1ZM108.6,468.1L106.5,468.4L106.4,466.7L108.1,462.7L108.2,459.9L109.8,456.2L110.5,455.5L111.6,456.3L111.0,460.7L109.4,464.1L108.6,468.1ZM87.2,413.1L85.3,414.2L85.0,413.2L84.2,412.7L85.6,411.2L84.7,409.6L85.7,405.9L85.5,404.4L89.3,403.7L90.0,405.2L90.1,409.8L87.2,413.1ZM67.7,356.3L66.1,357.5L65.4,355.7L66.1,350.4L69.1,351.5L69.1,353.1L67.7,356.3ZM70.3,349.4L69.8,350.8L68.1,349.8L67.4,348.9L68.9,344.4L68.7,342.6L71.9,339.4L72.6,340.5L72.3,341.6L72.5,343.8L70.1,347.5L70.3,349.4ZM52.8,396.5L53.6,397.3L55.0,396.8L56.2,396.7L57.0,397.1L57.9,399.2L58.3,400.5L56.5,400.6L54.8,402.4L53.4,401.9L52.5,401.1L52.8,396.5ZM94.5,407.3L92.4,407.4L91.4,407.1L91.1,406.1L94.1,404.2L96.4,404.5L95.4,406.3L94.5,407.3ZM354.8,20.0L353.8,21.9L352.6,19.1L352.4,16.1L354.5,16.5L354.7,18.0L354.8,20.0ZM360.2,26.4L358.6,26.6L356.6,25.4L356.3,23.8L357.8,22.6L359.2,23.0L360.6,24.6L361.0,25.5L360.2,26.4ZM316.1,117.6L314.9,117.5L314.4,115.2L314.8,114.0L316.4,113.2L317.9,112.9L316.7,117.1ZM191.2,345.5L190.3,345.9L188.7,347.3L188.4,346.0L187.2,345.1L190.5,344.0L191.7,344.3L191.2,345.5ZM315.5,338.2L315.2,339.6L313.9,339.3L313.3,338.4L313.3,336.7L314.8,336.7L315.5,338.2ZM62.8,394.8L61.4,392.4L60.8,391.4L61.7,390.9L63.5,386.0L63.9,388.0L64.6,389.9L64.6,391.6L63.5,392.1L62.8,394.8ZM72.8,383.3L71.2,384.7L69.9,384.7L71.0,383.1L72.1,380.0L74.0,379.3L73.3,381.4L72.8,383.3ZM80.3,367.5L78.5,368.8L77.3,367.8L77.9,365.1L78.4,364.3L79.8,365.1L80.3,367.5ZM148.0,356.6L147.3,357.8L145.1,357.4L146.0,356.3L146.6,355.1L147.5,356.2ZM140.4,361.7L141.6,362.8L144.4,362.3L143.9,363.6L142.7,364.6L140.4,363.8L139.0,363.8L138.8,362.2L140.4,361.7ZM78.4,430.3L77.6,430.8L78.1,428.5L80.0,426.4L80.2,427.7L78.4,430.3ZM382.0,581.5L380.0,578.4L381.3,578.7L382.3,580.6L382.0,581.5ZM421.8,56.5L424.8,56.6L426.2,56.5L428.5,56.9L437.8,61.5L440.6,62.1L443.5,62.1L445.5,61.8L447.3,60.5L452.9,55.0L458.8,50.0L459.5,51.6L459.0,53.1L456.4,57.7L453.5,63.9L452.9,67.0L453.9,70.1L455.6,72.7L457.1,76.1L458.8,80.9L461.0,81.5L462.3,81.6L464.6,80.2L466.8,78.3L468.8,78.1L470.7,78.4L468.1,79.7L465.6,81.3L463.5,84.2L462.7,84.7L460.3,84.6L458.8,84.7L456.0,85.9L453.5,87.4L451.1,89.1L448.5,90.0L445.7,90.2L441.4,91.6L438.6,91.7L433.4,90.5L430.9,90.8L425.4,93.6L420.3,97.6L415.9,102.0L412.2,107.5L410.7,110.3L409.9,113.4L409.7,115.5L409.3,117.5L408.5,118.9L407.5,120.0L404.4,119.3L399.4,116.5L389.8,112.2L379.5,105.8L373.7,102.6L363.0,103.6L352.7,109.7L351.7,109.2L347.9,105.0L346.0,103.3L343.7,102.9L342.0,102.9L340.3,103.2L338.1,105.4L337.2,106.9L336.6,108.7L336.4,110.0L336.7,111.2L338.9,114.0L341.6,116.0L342.7,116.5L345.3,116.3L346.6,116.5L350.9,120.7L355.7,124.5L356.7,125.8L355.0,127.2L353.1,127.9L350.8,127.7L348.6,127.2L344.7,125.5L343.1,126.9L340.6,129.9L339.2,133.0L338.1,134.4L335.3,136.3L332.3,137.3L330.8,137.0L329.6,135.8L329.0,134.4L328.6,132.7L329.2,129.1L330.7,125.9L331.3,122.6L330.1,118.0L329.3,117.0L326.1,114.3L324.7,111.7L324.3,108.4L324.5,106.6L325.3,102.6L326.1,100.5L327.5,99.9L329.0,99.4L331.5,98.0L334.1,96.2L336.7,94.0L339.2,91.4L340.5,88.5L338.3,85.0L337.9,82.9L338.2,80.9L340.5,79.9L342.9,80.6L347.7,83.6L348.7,83.8L351.9,84.0L356.4,84.6L359.0,84.4L360.2,84.0L362.2,81.6L363.0,78.6L362.7,74.6L362.7,70.7L363.9,67.6L367.7,62.4L368.7,59.4L369.1,52.1L370.5,48.9L371.5,45.5L372.1,38.5L370.6,31.8L369.0,28.5L367.3,25.3L367.5,22.3L368.9,19.5L369.3,18.0L372.0,17.4L373.2,16.8L374.4,15.5L375.8,14.7L376.9,15.5L377.8,16.8L381.5,20.2L387.5,26.3L394.5,35.4L398.9,39.9L403.5,44.0L408.7,48.1L414.2,51.7L417.7,53.3L420.2,56.1L421.8,56.5ZM113.9,371.9L117.1,372.8L118.5,372.9L119.7,372.5L121.7,371.3L123.8,370.4L125.2,370.9L126.5,371.9L127.2,373.4L126.8,374.9L124.5,378.2L122.6,381.8L127.0,382.4L131.4,382.4L130.3,384.6L130.2,386.4L131.6,387.4L132.7,388.6L132.3,389.7L131.7,390.8L134.1,392.4L133.9,393.5L133.3,394.7L127.4,402.2L125.6,406.0L124.5,410.2L123.3,413.3L122.5,416.5L121.8,419.9L120.8,423.5L121.1,426.7L120.8,429.9L117.8,437.9L115.6,437.7L113.0,436.8L111.3,436.9L110.4,438.7L111.9,442.3L107.2,446.7L101.9,449.6L101.8,448.2L102.4,447.2L103.2,446.3L103.7,445.4L104.5,441.9L104.0,438.5L102.5,434.2L102.4,432.7L103.4,432.1L104.6,431.3L104.7,429.9L104.1,428.8L102.6,428.5L101.1,428.4L100.2,430.0L98.8,433.1L98.1,436.2L98.3,437.9L99.0,439.4L100.9,442.0L100.4,443.5L99.6,444.6L92.8,442.0L91.3,441.8L90.1,441.2L88.8,437.7L91.6,436.9L92.4,436.5L92.6,435.4L93.1,432.0L91.8,429.1L90.7,428.1L89.8,426.9L90.4,424.5L90.0,421.5L89.9,417.3L90.5,416.6L93.0,415.7L94.8,413.4L96.5,410.9L98.9,406.3L100.8,401.4L99.0,401.2L97.4,400.3L99.0,398.0L98.5,395.0L96.0,391.4L94.5,387.2L92.2,385.4L91.0,384.7L89.5,385.7L88.3,386.9L89.4,389.6L89.3,392.0L89.5,394.5L90.6,394.6L92.0,394.0L93.2,394.4L93.8,395.7L94.0,397.3L93.5,398.9L92.5,399.7L91.2,399.7L89.9,398.8L88.9,397.5L86.5,396.9L84.1,398.3L81.6,401.3L79.6,402.9L80.5,400.7L81.0,398.2L80.0,396.6L77.7,393.7L77.1,392.1L77.0,390.1L77.4,388.2L79.8,390.5L81.1,393.2L82.8,394.4L85.0,394.5L83.4,390.4L82.7,389.3L80.3,387.5L77.0,384.4L75.0,382.9L75.7,379.7L77.0,379.1L78.0,379.2L81.4,380.4L81.8,378.7L81.2,377.9L81.0,376.9L83.3,375.5L86.9,374.4L87.7,373.8L88.4,372.6L89.3,372.1L91.9,372.1L94.1,371.0L95.9,368.0L96.3,366.3L97.0,364.9L101.5,362.5L102.6,362.2L105.6,362.5L108.4,363.8L109.8,366.7L111.0,369.8L113.9,371.9ZM191.3,352.3L194.7,353.5L198.1,353.2L198.1,358.7L198.5,360.5L199.5,362.2L199.1,364.6L200.6,365.4L196.0,368.1L191.8,371.8L190.0,374.2L188.5,376.8L187.6,379.6L187.0,382.6L185.6,381.4L181.6,376.6L179.1,375.2L174.9,374.5L173.6,374.7L165.2,379.2L164.1,382.5L161.8,387.5L160.7,389.2L159.5,389.6L158.6,390.5L157.7,394.7L155.1,397.4L153.5,397.4L150.8,396.7L149.5,397.1L151.2,392.9L148.6,392.4L145.9,392.5L145.9,389.8L144.4,388.2L145.5,386.2L145.5,384.6L146.2,383.6L146.5,382.3L146.4,381.2L144.8,380.9L143.7,380.0L143.9,377.1L140.8,377.5L136.0,379.8L134.7,379.8L136.7,378.2L140.9,375.9L142.8,374.6L147.0,371.0L149.5,369.3L150.9,366.3L151.4,364.4L152.2,362.8L153.0,360.3L154.3,359.4L156.7,357.1L158.0,357.3L159.5,360.1L161.5,362.2L162.9,362.0L165.6,360.9L166.8,360.7L169.8,360.8L172.4,359.5L173.5,357.9L173.9,356.0L172.9,352.7L174.2,353.0L175.5,352.9L178.4,350.8L181.3,349.6L184.4,349.3L187.9,350.4L191.3,352.3ZM358.6,138.8L359.5,139.4L364.1,137.9L363.2,142.5L362.8,147.1L363.1,154.8L363.5,158.3L364.3,161.7L366.2,164.1L368.7,165.8L372.4,171.3L374.4,178.0L375.8,181.3L376.8,184.7L377.2,186.3L377.2,187.8L376.9,190.0L377.2,191.7L376.8,197.1L375.1,203.4L375.0,206.7L373.6,207.3L372.7,208.8L371.9,209.5L371.1,210.0L369.9,210.2L369.1,210.7L368.7,212.4L368.2,214.1L367.2,215.5L366.4,217.1L365.7,221.0L365.4,225.1L364.4,227.9L362.0,228.6L359.2,228.5L355.7,229.8L354.9,230.6L352.1,235.5L351.3,238.4L351.3,241.5L352.1,245.3L353.1,249.1L353.9,256.0L353.1,266.6L352.3,269.9L350.5,272.2L349.1,273.3L348.0,274.6L346.5,278.0L343.9,284.9L343.8,286.7L343.8,288.4L343.1,290.8L342.6,293.1L343.1,295.7L343.9,298.2L347.2,304.6L348.5,306.5L350.0,308.3L344.3,310.2L343.2,311.0L339.8,314.7L338.8,318.2L338.9,322.0L338.2,323.4L337.4,324.6L336.3,325.4L332.5,327.1L330.1,328.8L327.7,331.6L326.8,333.0L324.9,332.5L323.8,331.3L324.8,329.7L324.6,327.9L325.1,323.0L324.5,321.1L326.4,319.6L327.3,317.3L329.4,315.5L330.8,313.8L331.1,312.4L329.7,311.0L328.4,309.9L326.5,309.9L324.7,310.3L323.5,311.7L323.1,313.5L323.0,315.2L320.2,317.7L320.5,320.4L321.4,321.8L322.5,322.4L322.1,323.3L320.8,325.5L318.1,322.7L315.9,321.0L313.2,321.0L310.5,321.7L308.3,323.7L307.6,325.4L307.1,327.1L307.3,331.3L306.4,334.8L304.8,337.9L303.9,339.1L301.9,341.1L300.4,341.4L299.3,340.5L298.5,339.0L299.6,333.7L299.5,330.8L302.0,329.3L299.9,327.1L297.5,326.3L294.1,327.4L293.1,328.7L292.4,330.4L290.6,332.5L288.5,334.6L286.2,338.0L284.6,342.1L279.5,340.8L276.7,340.5L273.9,340.6L268.9,340.1L263.4,340.9L257.2,342.5L257.5,341.3L262.7,338.9L262.3,336.8L261.1,336.8L258.0,337.2L256.5,337.0L255.8,335.6L254.7,334.9L254.1,335.6L254.3,338.4L252.5,338.0L252.9,335.8L252.2,332.7L252.1,330.6L253.1,329.0L252.1,328.2L250.9,328.5L249.4,329.3L248.1,330.5L245.3,336.3L244.3,339.6L246.3,342.3L251.8,346.1L252.7,347.0L252.8,348.6L252.1,350.3L250.6,351.0L244.5,352.3L239.4,354.7L237.8,357.1L233.1,366.7L229.3,373.2L223.9,375.4L218.0,373.4L216.6,371.1L215.4,368.3L213.2,365.8L211.2,363.1L210.1,359.8L210.3,354.5L209.4,351.3L210.2,350.5L213.4,348.6L214.5,347.5L216.3,345.0L217.0,343.6L217.1,341.5L215.6,340.4L211.8,340.4L208.0,341.1L205.3,340.1L201.7,337.6L200.6,337.0L196.9,336.9L194.1,337.3L191.4,338.3L188.6,338.6L187.7,339.1L184.4,342.2L181.9,344.2L179.6,345.1L174.8,345.4L172.3,346.0L169.8,347.1L166.4,348.4L163.4,349.7L161.7,350.9L158.7,350.1L152.8,352.3L149.9,352.6L146.9,351.4L144.2,349.4L141.6,350.3L139.7,353.2L138.8,359.1L137.8,361.7L137.4,364.8L136.1,364.3L128.1,358.6L121.1,359.4L119.5,359.9L117.4,361.0L115.3,361.6L113.2,360.7L111.3,359.4L109.5,359.8L107.5,360.7L106.8,352.1L107.2,351.0L108.4,349.5L109.6,348.2L112.8,347.8L116.0,348.2L118.2,347.6L120.1,345.9L122.1,343.5L124.4,341.6L127.4,340.0L130.4,338.2L133.1,335.7L135.5,333.0L137.8,331.0L140.2,329.3L144.0,325.3L149.0,320.8L150.9,317.4L152.1,316.5L156.4,314.7L162.1,313.2L164.8,313.3L167.4,316.2L168.9,315.8L170.3,315.1L173.3,314.7L176.3,315.2L179.2,315.2L182.1,314.8L187.8,313.8L190.8,312.7L193.7,311.1L204.0,310.1L211.2,307.6L212.3,307.8L213.4,308.3L213.5,310.2L212.6,312.2L213.5,313.5L214.9,314.2L221.6,314.5L223.5,314.9L226.3,313.5L228.9,311.8L231.7,309.5L233.6,307.0L231.8,303.8L231.5,300.3L233.0,296.5L235.1,293.3L237.7,291.4L240.1,289.2L244.8,282.9L248.3,277.8L249.5,271.5L248.8,264.1L251.8,258.5L254.7,257.6L260.5,255.1L263.5,254.3L263.9,255.4L263.8,256.9L259.4,261.5L256.7,263.4L255.2,264.0L253.8,264.8L253.2,266.5L255.5,269.2L256.1,271.2L255.9,273.1L256.0,274.9L258.7,276.8L261.6,277.4L262.9,277.4L264.0,276.9L267.4,272.2L268.1,271.5L277.8,268.1L282.7,265.5L285.3,264.8L287.8,263.4L293.4,258.2L295.4,255.8L297.2,253.2L298.8,250.1L299.9,246.8L301.5,244.7L310.4,239.7L313.2,237.0L314.1,235.7L315.2,231.9L316.0,228.0L317.0,224.9L318.4,222.0L320.4,219.1L322.6,216.4L323.9,213.5L325.7,206.9L326.6,203.1L327.2,201.8L328.2,200.7L329.0,199.3L329.6,197.7L329.8,196.1L330.3,191.3L330.0,187.5L328.6,184.3L327.4,183.4L326.1,183.4L324.0,183.6L322.4,182.4L322.7,181.3L324.5,181.0L325.6,180.4L326.4,179.3L328.0,175.9L329.0,172.2L329.0,170.6L327.8,167.6L326.8,164.0L326.8,162.0L327.9,159.8L329.4,158.0L330.8,157.6L332.3,157.5L333.6,156.8L334.8,155.7L335.5,154.6L336.7,151.6L337.0,149.8L336.4,145.2L337.1,143.9L338.1,143.1L339.5,143.7L340.8,143.8L342.4,143.7L343.9,144.1L344.3,145.3L345.3,153.2L345.8,154.3L346.9,155.1L348.1,155.0L349.3,153.8L350.0,152.1L351.5,151.8L355.9,153.5L357.5,152.3L358.5,150.4L359.5,146.9L359.0,143.8L357.9,142.7L356.8,142.9L355.9,143.8L354.7,144.2L348.1,145.8L348.2,142.4L349.6,137.2L350.4,135.6L351.5,134.9L354.3,135.7L355.6,136.3L358.6,138.8ZM-25.7,637.7L-27.8,638.5L-30.0,638.0L-29.6,633.8L-28.8,634.4L-28.4,635.9L-26.7,636.7L-25.7,637.7ZM42.9,580.4L40.5,581.8L39.6,583.4L37.4,584.0L35.3,586.3L33.3,586.7L33.3,588.6L34.2,590.1L32.9,590.4L31.4,592.3L31.3,593.7L31.8,594.9L30.0,597.1L28.0,597.2L28.0,595.3L28.1,594.0L29.9,590.8L29.9,587.0L31.6,586.5L34.7,583.3L35.2,582.2L33.8,581.1L33.9,579.8L36.4,579.6L37.2,580.6L38.9,580.0L39.4,578.7L41.8,576.1L42.8,573.5L44.6,575.7L44.1,578.4L42.9,580.4ZM60.8,548.4L59.8,548.9L58.5,548.2L58.0,544.7L58.6,543.1L59.7,542.7L60.7,545.7L61.3,546.9L60.8,548.4ZM71.9,533.7L69.8,536.2L67.6,534.0L64.9,532.5L66.2,532.1L66.9,531.5L68.7,529.2L72.2,528.2L74.5,527.1L74.9,526.2L77.7,524.5L78.3,525.9L76.5,527.6L74.9,529.1L73.4,531.0L72.0,531.8L71.9,533.7ZM68.7,536.9L66.5,537.0L65.6,534.2L67.1,534.7L67.7,535.7L68.7,536.9ZM324.8,388.3L323.3,387.6L323.3,386.2L325.6,387.2L324.8,388.3Z", "neighbors": "", "cities": {"furano": [386.6, 79.8], "toyama": [254.4, 281.4], "akita": [342.3, 191.4], "beppu": [121.5, 381.6], "okinawa": [35.3, 581.4], "yamagata": [331.1, 235.5], "shiga": [234.2, 324.0], "tottori": [182.6, 315.6], "nagasaki": [90.1, 393.0], "nara": [226.9, 345.9], "tokyo": [323.1, 309.6]}};
+JP.cities.matsue = [159.4, 315.9];   // 島根（松江）。地図の作り方：x=24.33×(経度−126.5)、y=30×(46−緯度)
+
+const COLORS = [["var(--blue)","var(--paper)"],["var(--red)","var(--paper)"],["var(--yellow)","var(--ink)"],["var(--green)","var(--paper)"]];
+
+const TRIPS = [
+  {id:"hokkaido", pref:"北海道", area:"美瑛・富良野・旭川", date:"2026.01.02", len:"32:34", v:"6fL9aDhAlzs", map:"furano", lab:[9,4,"start"],
+   title:"冬の北海道｜富良野線で巡る、白銀の美瑛・富良野・旭川 2泊3日の旅",
+   note:"富良野線に乗って、雪の富良野・美瑛・旭川へ。ペンションに泊まり、ニングルテラスや森のバーへ。クリスマスツリーの木と青い池を見て、美瑛の温泉旅館に一泊。最後は旭川ラーメン、旭山動物園、ジンギスカン。",
+   spots:["山賊鍋","ペンション ラベンダー","菓子工房フラノデリス","ニングルテラス","森のバー Soh's BAR","クリスマスツリーの木","青い池","森の旅亭びえい","旭川ラーメン","旭山動物園","ジンギスカン"]},
+  {id:"toyama", pref:"富山", area:"五箇山・城端・雨晴海岸・氷見・高岡", date:"2026.01.18", len:"32:33", v:"t9U8QfOxMMw", map:"toyama", lab:[0,-12,"middle"],
+   title:"美しき富山の冬、童話の世界へ❄️雪深い隠れ里と絶景を巡る旅｜雨晴海岸｜氷見｜相倉合掌造り集落｜高岡",
+   note:"雪に包まれた相倉合掌造り集落から、「越中の小京都」城端の町並み、散居村のアートホテル「楽土庵」へ。海の向こうに立山連峰が並ぶ雨晴海岸、港町・氷見、そして高岡の瑞龍寺と高岡大仏。",
+   spots:["相倉合掌造り集落","城端","楽土庵","雨晴海岸","氷見","瑞龍寺","高岡大仏","富山ブラックラーメン"]},
+  {id:"akita", pref:"秋田", area:"乳頭温泉・田沢湖・角館・横手", date:"2026.02.15", len:"25:14", v:"MWIhng67IjA", map:"akita", lab:[-9,4,"end"],
+   title:"冬の秋田❄️幻想的なかまくら祭りと憧れの秘湯「鶴の湯」を巡る旅",
+   note:"乳頭温泉郷の秘湯「鶴の湯」に泊まり、囲炉裏で夕ごはん。田沢湖をぐるりと一周して、角館の武家屋敷通りへ。夜は灯りのともる横手のかまくら祭り。",
+   spots:["乳頭温泉 鶴の湯","囲炉裏の夕食","田沢湖","角館 武家屋敷通り","横手かまくら祭り"]},
+  {id:"oita", pref:"大分", area:"別府", date:"2026.03.27", len:"25:47", v:"opxHyplduA4", map:"beppu", lab:[9,4,"start"],
+   title:"豪華特急列車で行く別府温泉！湯の街で癒される極上の休日｜特急かんぱち｜大分県",
+   note:"観光列車「かんぱち・いちろく」で別府へ。おもてなし駅の田主丸駅・恵良駅に停まりながら、老舗の温泉宿へ。地獄蒸しの夕ごはん、鉄輪温泉の蒸し湯、地獄めぐり、関アジ・関サバ。",
+   spots:["かんぱち・いちろく","田主丸駅","恵良駅","冨士屋ホテル","地獄蒸し","鉄輪むし湯","地獄めぐり","関アジ・関サバ"]},
+  {id:"okinawa", pref:"沖縄", area:"古宇利島・今帰仁村・南城市", date:"2026.04.04", len:"32:16", v:"hD2Ty6SL7wQ", map:"okinawa", lab:[9,4,"start"],
+   title:"最高の沖縄旅行！本島をのんびり巡る、ノスタルジックな2泊3日｜古宇利島｜今帰仁村｜南城市",
+   note:"古宇利島を自転車で一周して、やんばるの今帰仁村へ。崖の上の宿「あまみく」に泊まり、後半は南城市の森の中の宿「海坐」へ。奥武島をサイクリングし、グラスボートで海の中をのぞいて、最後は首里城。",
+   spots:["古宇利島サイクリング","今帰仁村","あまみく","海坐","奥武島","グラスボート","玉城食堂","首里城"]},
+  {id:"yamagata", pref:"山形", area:"南陽・長井・白鷹・米沢", date:"2026.04.25", len:"30:39", v:"EFn3dG6aIXw", map:"yamagata", lab:[9,4,"start"],
+   title:"美しい日本のふるさとへ。春の山形をローカル線で巡る｜味覚と原風景の旅",
+   note:"桜の名所・烏帽子山公園から、フラワー長井線に乗って熊野神社へ。白兎駅から田んぼの中を歩いて古典桜の里、最上川沿いの桜並木。白鷹源内邸に泊まり、米沢で上杉神社と米沢牛のすきやき。",
+   spots:["烏帽子山公園","フラワー長井線","熊野神社","白兎駅","古典桜の里","最上川の桜並木","白鷹源内邸","上杉神社","米沢牛すきやき"]},
+  {id:"shiga", pref:"滋賀", area:"近江八幡・八日市・彦根・竹生島・長浜", date:"2026.05.23", len:"29:54", v:"VtXBq71Cjbg", map:"shiga", lab:[9,-6,"start"],
+   title:"懐かしき水郷 🍃近江八幡から始まる、琵琶湖の歴史と自然を巡る滋賀旅｜彦根城｜竹生島",
+   note:"水郷の町・近江八幡を歩き、八幡山から琵琶湖を一望。ラ コリーナに寄って、近江鉄道で八日市へ。近江牛のすき焼き、国宝・彦根城、フェリーで竹生島にわたり、最後は長浜の城下町。",
+   spots:["近江八幡","八幡山","つぶら餅","ラ コリーナ","近江鉄道","近江牛すき焼き","彦根城","竹生島","長浜"]},
+  {id:"tottori", pref:"鳥取", area:"倉吉・湯梨浜・鳥取砂丘・浦富海岸", date:"2026.08.16", len:"28:17", v:"WNy-yJb632U", map:"tottori", lab:[6,-9,"start"],
+   title:"時が止まる夏、鳥取へ｜白壁の町・倉吉から、青い日本海と鳥取砂丘へ",
+   note:"白壁の町・倉吉を歩いて、夏の倉吉花火大会へ。倉吉線の廃線跡、湯梨浜町松崎のレトロな町並み、鳥取の海鮮。最後は鳥取砂丘と、浦富海岸の遊覧船。",
+   spots:["倉吉の町並み","倉吉花火大会","倉吉線廃線跡","松崎","鳥取の海鮮","鳥取砂丘","浦富海岸遊覧船"]},
+  {id:"nagasaki", pref:"長崎", area:"千綿・波佐見・島原・雲仙", date:"2026.10.09", len:"28:49", v:"E0ux_as0N-s", map:"nagasaki", lab:[-9,4,"end"],
+   title:"長崎旅行｜列車でたどる日本の原風景、海辺の駅から棚田と温泉の町をめぐる2泊3日",
+   note:"海辺の無人駅・千綿駅から旅がスタート。古い米倉庫「Sorriso riso」でひと休みして、焼き物の町・波佐見の古民家宿「oniwa」へ。鬼木の棚田を見て、島原鉄道で水の都・島原、最後は雲仙温泉と雲仙地獄。",
+   spots:["千綿駅","Sorriso riso","西の原","古民家宿 oniwa","鬼木の棚田","島原鉄道","水の都・島原","雲仙宮崎旅館","雲仙地獄"]},
+  {id:"nara", pref:"奈良", area:"明日香村・今井町・山の辺の道", date:"2026.10.23", len:"28:45", v:"HODdwJid6l0", map:"nara", lab:[2,18,"middle"],
+   title:"日本最古の道を旅する。世界遺産・飛鳥と江戸の町へ｜奈良｜山の辺の道",
+   note:"2026年に世界遺産になった「飛鳥・藤原の宮都」の明日香村を自転車でめぐり、江戸の町並みが残る今井町へ。奈良最古の醤油蔵に泊まり、翌日は日本最古の道・山の辺の道を歩きます。",
+   spots:["明日香村サイクリング","古民家カフェ","今井町","醤油蔵に泊まる","山の辺の道","大神神社"]},
+  {id:"shimane", pref:"島根", area:"米子（鳥取）・美保関・松江", date:"2026.11.15", len:"26:06", v:"tmFYb5O0a-k", map:"matsue", lab:[-9,4,"end"],
+   title:"どこか懐かしい日本へ｜港町・美保関から水の都・松江への旅｜島根",
+   note:"鳥取の米子から列車で境港へ。昔ながらの港町・美保関で青石畳通りを歩いて美保神社にお参りし、海辺の老舗旅館「美保館」に一泊。後半は水の都・松江で国宝・松江城、出雲そば、宍道湖の夕日と松江水燈路。",
+   spots:["米子城跡","境港","美保関 青石畳通り","美保神社","美保館","松江城","小泉八雲旧居","出雲そば","宍道湖の夕日","松江水燈路"]},
+];
+
+const WORLD = [
+  {id:"kenya", name:"ケニア", en:"KENYA", route:"ナイロビ → アンボセリ → マサイマラ → ナクル湖", date:"2026.02.28", len:"52:32", v:"lDJ4_PsV03U",
+   lat:-1.5, lon:35.1, img:"img/world-kenya.jpg", page:"../world/kenya.html", pageName:"ケニアのページへ",
+   title:"初めてのアフリカ旅行🇰🇪野生動物に出会えるホテルと人生を変えるサファリ7日間 ｜ケニア",
+   note:"ナイロビに着いて、キリマンジャロのふもと・アンボセリ国立公園でサファリがスタート。ナイバシャ湖のボートサファリ、マサイマラでライオンとの出会い、気球に乗って空からサバンナへ。最後はナクル湖国立公園。",
+   spots:["ナイロビ","アンボセリ国立公園","ナイバシャ湖","マサイマラ","ライオンズクレイドル","バルーンサファリ","ナクル湖国立公園"]},
+  {id:"nordic", name:"北欧3か国", en:"DENMARK · NORWAY · SWEDEN", route:"コペンハーゲン → ベルゲン → オスロ → ストックホルム", date:"2026.07.31", len:"53:43", v:"9q4vaFIf9Pw",
+   lat:59.5, lon:10.0, img:"img/world-norway.jpg", pages:[["../world/denmark.html","デンマーク"],["../world/norway.html","ノルウェー"],["../world/sweden.html","スウェーデン"]],
+   title:"最高の北欧旅行｜７日間で巡るデンマーク・ノルウェー・スウェーデン｜童話の街からフィヨルドへ",
+   note:"デンマークの首都コペンハーゲンを出発し、アンデルセンの故郷オーデンセへ。フェリーでノルウェーにわたり、港町ベルゲンとソグネフィヨルドのクルーズ、首都オスロ。古城の街オレブロを通って、スウェーデンの首都ストックホルムまで。",
+   spots:["コペンハーゲン","オーデンセ","フェリー","ベルゲン","ソグネフィヨルド","オスロ","オレブロ","ストックホルム"]},
+  {id:"switzerland", name:"スイス", en:"SWITZERLAND", route:"チューリッヒ → マッターホルン → ミラノ", date:"2026.09.04", len:"59:00", v:"HHcS7msn2VQ",
+   lat:46.3, lon:7.8, img:"img/world-switzerland.jpg", page:"../world/switzerland.html", pageName:"スイスのページへ",
+   title:"スイスを巡る８日間、美しい街から湖を渡りアルプスへ｜チューリッヒ｜マッターホルン",
+   note:"チューリッヒから、フィルストの絶景、湖畔の街ルツェルンとラッパースビル、首都ベルン、チーズの村グリュイエールへ。レマン湖のシオン城とジュネーブ、フランス・シャモニーでモンブラン、ツェルマットでマッターホルンをハイキング。最後は国境をこえてイタリア・ミラノへ。",
+   spots:["チューリッヒ","グリンデルワルト","ルツェルン","ラッパースビル","ベルン","グリュイエール","シオン城","ジュネーブ","シャモニー・モンブラン","マッターホルン","ミラノ"]},
+  {id:"portugal", name:"ポルトガル", en:"PORTUGAL", route:"ポルト → リスボン → サグレス", date:"2026.09.18", len:"1:01:18", v:"g_tgj4HWYB8",
+   lat:39.4, lon:-8.6, img:"img/world-portugal.jpg", page:"../world/portugal.html", pageName:"ポルトガルのページへ",
+   title:"ポルトガル縦断の旅🇵🇹北から南へ町を辿り、世界の果てを目指す１週間｜リスボン｜ポルト",
+   note:"歴史ある港町ポルトから南へ。大西洋の漁師町ナザレ、城壁に囲まれたオビドス、首都リスボン、南部アルガルヴェのラゴスを通って、“世界の果て”サグレスをめざします。",
+   spots:["ポルト","ナザレ","オビドス","リスボン","ラゴス","サグレス"]},
+  {id:"korea", name:"韓国", en:"KOREA", route:"慶州 → 安東", date:"2026.11.20", len:"20:44", v:"nM1knQFYKy0",
+   lat:36.2, lon:129.0, img:"img/world-korea.jpg", page:"../world/korea.html", pageName:"韓国のページへ",
+   title:"韓国の古都と伝統の村を旅する｜慶州・安東、幻想的な火祭りの夜",
+   note:"新羅の古都・慶州で、世界遺産の仏国寺と石窟庵、韓屋の町並み、夜の東宮と月池へ。安東では伝統料理を味わい、朝鮮時代の面影が残る世界遺産・河回村を歩いて、川面に火の粉が舞う伝統の火祭り「船遊綱火遊び」を見学。",
+   spots:["仏国寺","石窟庵","慶州の韓屋街","東宮と月池","安東の伝統料理","河回村","船遊綱火遊び"]},
+];
+window.WORLD = WORLD;
+window.WORLD_ACTIVE = -1;
+
+/* =========================================================
+   共通
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const two = n => String(n).padStart(2, "0");
+
+function playerHTML(v, title, len){
+  return `<div class="player"><button class="poster" type="button" data-v="${v}" aria-label="「${esc(title)}」をこのページで再生">
+    <img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span><span class="dur">${len}</span></button></div>`;
+}
+// サムネイルを押したら、YouTube の埋め込みプレーヤーに切りかえる
+document.addEventListener("click", e => {
+  const b = e.target.closest(".poster");
+  if (!b) return;
+  // 同時に再生するのは1本だけ（YouTubeの規定）。再生中のほかの動画は、元のサムネイルに戻して止める
+  document.querySelectorAll(".player iframe").forEach(old => { if (old._poster) old.replaceWith(old._poster); });
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`;
+  f.title = b.getAttribute("aria-label");
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";   // YouTubeの規定：どのサイトから再生しているかを伝える
+  f._poster = b;                                           // あとでサムネイルに戻せるように覚えておく
+  b.replaceWith(f);
+});
+
+/* ---------- 上のバー：星空を過ぎたら紙の色に ---------- */
+const topBar = $("#top");
+function onTop(){ topBar.classList.toggle("solid", scrollY > innerHeight * 0.8); }
+
+/* ---------- 星空（一度描くだけで、動かない） ---------- */
+function drawStars(){
+  const c = $("#stars"), x = c.getContext("2d");
+  const W = c.clientWidth, H = c.clientHeight, D = Math.min(devicePixelRatio || 1, 2);
+  c.width = W * D; c.height = H * D; x.setTransform(D, 0, 0, D, 0, 0);
+  let s = 20260101;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const n = Math.round(W * H / 2600);
+  for (let i = 0; i < n; i++){
+    const r = rnd() < .06 ? 1.2 + rnd() * 1.1 : .35 + rnd() * .8;
+    x.globalAlpha = .35 + rnd() * .65;
+    x.fillStyle = rnd() < .12 ? "#ffe2a8" : "#ffffff";
+    x.beginPath(); x.arc(rnd() * W, rnd() * H, r, 0, 6.283); x.fill();
+  }
+}
+
+/* =========================================================
+   日本：旅のカードと地図
+   ========================================================= */
+const jpBox = $("#jpTrips");
+jpBox.innerHTML = TRIPS.map((t, i) => {
+  const [c, bc] = COLORS[i % 4];
+  return `<article class="trip" id="trip-${t.id}" data-i="${i}">
+    <div class="band" style="--c:${c};--bc:${bc}"><span>No.${two(i + 1)}</span><span>${t.date} 公開</span><span class="len">${t.len}</span></div>
+    <div class="tb">
+      <img class="ill" src="img/jp-${t.id}.png" alt="" loading="lazy" onerror="this.remove()">
+      <h3>${t.pref}</h3>
+      <p class="area">${t.area}</p>
+      <p class="note">${t.note}</p>
+      <ul class="chips">${t.spots.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      ${playerHTML(t.v, t.title, t.len)}
+      <p class="vt">動画：「${esc(t.title)}」 <a href="https://www.youtube.com/watch?v=${t.v}" target="_blank" rel="noopener">YouTubeで見る ↗</a></p>
+    </div>
+  </article>`;
+}).join("");
+
+const svg = $("#jpmap"), NS = "http://www.w3.org/2000/svg";
+const P = TRIPS.map(t => JP.cities[t.map]);
+const segPath = (a, b) => `M${a[0]},${a[1]}L${b[0]},${b[1]}`;
+svg.innerHTML = `<path class="land" d="${JP.thai}"/>
+  <path class="ghost" d="M${P.map(p => p.join(",")).join("L")}"/>
+  <g id="segs">${P.slice(1).map((p, i) => `<path class="seg" pathLength="1" d="${segPath(P[i], p)}"/>`).join("")}</g>
+  <g id="pins">${TRIPS.map((t, i) => `<g class="pin" data-go="trip-${t.id}" transform="translate(${P[i][0]},${P[i][1]})" tabindex="0" role="link" aria-label="${t.pref}の旅へ">
+      <circle class="ring" r="6"/><circle class="c" r="6"/>
+      <text x="${t.lab[0]}" y="${t.lab[1]}" text-anchor="${t.lab[2]}">${t.pref}</text></g>`).join("")}</g>`;
+const segs = [...svg.querySelectorAll(".seg")], pins = [...svg.querySelectorAll(".pin")];
+svg.addEventListener("click", e => { const p = e.target.closest(".pin"); if (p) document.getElementById(p.dataset.go).scrollIntoView({behavior:"smooth"}); });
+svg.addEventListener("keydown", e => { const p = e.target.closest(".pin"); if (p && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); p.dispatchEvent(new MouseEvent("click", {bubbles:true})); } });
+
+let jpNow = -2;
+function setJapan(n){
+  if (n === jpNow) return;
+  jpNow = n;
+  pins.forEach((p, i) => { p.classList.toggle("v", i <= n); p.classList.toggle("now", i === n); });
+  segs.forEach((s, i) => s.classList.toggle("on", i + 1 <= n));
+  const t = TRIPS[n];
+  $("#jpNo").textContent = t ? `No.${two(n + 1)} / ${TRIPS.length}` : "START";
+  $("#jpName").textContent = t ? t.pref : "日本の旅へ";
+  $("#jpDate").textContent = t ? `${t.date} 公開` : "";
+}
+
+/* =========================================================
+   世界：旅のカード（地球儀は下の module で描く）
+   ========================================================= */
+const wBox = $("#wTrips");
+wBox.innerHTML = WORLD.map((t, i) => {
+  const [c, bc] = COLORS[(i + 1) % 4];
+  return `<article class="trip wtrip" id="world-${t.id}" data-i="${i}">
+    <div class="wimg"><img src="${t.img}" alt="${t.name}の風景（イメージ）" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
+      <div class="wt"><small>${t.en}</small><h3>${t.name}</h3></div></div>
+    <div class="band" style="--c:${c};--bc:${bc}"><span>No.${two(i + 1)}</span><span>${t.date} 公開</span><span class="len">${t.len}</span></div>
+    <div class="tb">
+      <p class="area">${t.route}</p>
+      <p class="note">${t.note}</p>
+      <ul class="chips">${t.spots.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      ${playerHTML(t.v, t.title, t.len)}
+      <p class="vt">動画：「${esc(t.title)}」 <a href="https://www.youtube.com/watch?v=${t.v}" target="_blank" rel="noopener">YouTubeで見る ↗</a></p>
+      ${t.page ? `<a class="wlink" href="${t.page}">${t.pageName} →</a>` : ""}
+      ${t.pages ? `<div class="wlinks">${t.pages.map(([h, n]) => `<a class="wlink" href="${h}">${n}のページへ →</a>`).join("")}</div>` : ""}
+    </div>
+  </article>`;
+}).join("");
+
+let wNow = -2;
+function setWorld(n){
+  if (n === wNow) return;
+  wNow = n;
+  window.WORLD_ACTIVE = n;
+  const t = WORLD[n];
+  $("#wNo").textContent = t ? `No.${two(n + 1)} / ${WORLD.length}` : "FROM";
+  $("#wName").textContent = t ? t.name : "日本から";
+  $("#wDate").textContent = t ? `${t.date} 公開` : "";
+}
+
+/* ---------- スクロール位置から「いまの旅」を決める ---------- */
+const jpCards = [...jpBox.children], wCards = [...wBox.children];
+function activeIndex(cards){
+  const line = innerHeight * (innerWidth <= 980 ? 0.62 : 0.5);
+  let n = -1;
+  cards.forEach((el, i) => { if (el.getBoundingClientRect().top < line) n = i; });
+  return n;
+}
+let ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    onTop();
+    setJapan(activeIndex(jpCards));
+    setWorld(activeIndex(wCards));
+  });
+}
+addEventListener("scroll", onScroll, {passive:true});
+addEventListener("resize", () => { drawStars(); onScroll(); });
+drawStars();
+onScroll();
+</script>
+
+<!-- =========================================================
+     地球儀（three.js）。index.html の地球儀をもとに、このページ用に作り直したもの
+     ========================================================= -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import * as topojson from "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm";
+
+const box = document.getElementById("globeBox");
+const DESTS = window.WORLD;                         // 上の script の WORLD（旅先リスト）
+const HOME = { lat: 35.68, lon: 139.69 };          // 出発地：日本
+const D = Math.PI / 180;
+const V3 = THREE.Vector3;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("globe"), antialias: true, alpha: true });
+} catch (e) {
+  box.classList.add("nogl");
+}
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  const tilt = new THREE.Group(), globe = new THREE.Group();
+  tilt.add(globe); scene.add(tilt);
+
+  const latLon = (lat, lon, r = 1) => {
+    const phi = (90 - lat) * D, th = (lon + 180) * D;
+    return new V3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
+  };
+
+  // 海：青い球（ふちだけ少し明るく）
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(0.995, 64, 64), new THREE.ShaderMaterial({
+    vertexShader: `varying vec3 vN; varying vec3 vV;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0);
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying vec3 vN; varying vec3 vV;
+      void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 2.2);
+        gl_FragColor = vec4(mix(vec3(0.15,0.30,0.72), vec3(0.62,0.74,0.98), f * 0.75), 1.0); }`,
+  })));
+
+  // 陸：クリーム色の点
+  const dotTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "#fff"); gr.addColorStop(.55, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  })();
+  function buildLand(mask, W, H) {
+    const N = 60000, ga = Math.PI * (3 - Math.sqrt(5)), p = [];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
+      const x = Math.cos(th) * r, z = Math.sin(th) * r;
+      const lat = Math.asin(y) / D;
+      let lon = Math.atan2(z, -x) / D - 180;
+      if (lon < -180) lon += 360;
+      let keep;
+      if (mask) {
+        const px = Math.min(W - 1, Math.floor((lon + 180) / 360 * W));
+        const py = Math.min(H - 1, Math.floor((90 - lat) / 180 * H));
+        keep = mask[(py * W + px) * 4] > 128;
+      } else keep = i % 4 === 0;
+      if (keep) p.push(x * 1.003, y * 1.003, z * 1.003);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+    globe.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.02, map: dotTex, transparent: true, depthWrite: false, color: 0xf1e8d6 })));
+  }
+  (async () => {
+    try {
+      const topo = await (await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json")).json();
+      const W = 1024, H = 512, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const g = c.getContext("2d");
+      g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff";
+      for (const f of topojson.feature(topo, topo.objects.land).features) {
+        const polys = f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+        g.beginPath();
+        for (const poly of polys) for (const ring of poly) {
+          ring.forEach(([lo, la], i) => { const x = (lo + 180) / 360 * W, y = (90 - la) / 180 * H; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+          g.closePath();
+        }
+        g.fill("evenodd");
+      }
+      buildLand(g.getImageData(0, 0, W, H).data, W, H);
+    } catch (err) {
+      console.warn("地図データを読み込めませんでした", err);
+      buildLand(null);
+    }
+  })();
+
+  // 目印（日本＝クリーム、旅先＝赤、いまの旅先＝黄）
+  function marker(lat, lon, color) {
+    const pos = latLon(lat, lon, 1.008), grp = new THREE.Group();
+    grp.position.copy(pos); grp.lookAt(pos.clone().multiplyScalar(2));
+    const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+    const ringMat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: .8 });
+    grp.add(new THREE.Mesh(new THREE.CircleGeometry(0.022, 32), mat));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.034, 0.042, 48), ringMat);
+    grp.add(ring);
+    globe.add(grp);
+    return { mat, ring, ringMat };
+  }
+  marker(HOME.lat, HOME.lon, 0xf1e8d6);
+  const marks = DESTS.map(w => marker(w.lat, w.lon, 0xd9472b));
+
+  // 日本から旅先への弧（太さのある線）
+  const SEG = 90;
+  const arcs = DESTS.map(w => {
+    const a = latLon(HOME.lat, HOME.lon), b = latLon(w.lat, w.lon), ang = a.angleTo(b), pts = [];
+    for (let i = 0; i <= SEG; i++) {
+      const t = i / SEG;
+      const v = a.clone().multiplyScalar(Math.sin((1 - t) * ang)).add(b.clone().multiplyScalar(Math.sin(t * ang))).divideScalar(Math.sin(ang));
+      v.multiplyScalar(1.006 + Math.sin(Math.PI * t) * ang * 0.16);
+      pts.push(v);
+    }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), SEG, 0.0065, 6, false);
+    geo.setDrawRange(0, 0);
+    globe.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xefb02a })));
+    return { geo, p: 0 };
+  });
+  const PER_SEG = 6 * 6;   // チューブ1区間ぶんの頂点の数
+
+  // 向き（yaw＝経度、pitch＝緯度）
+  const view = i => {
+    const s = i < 0 ? { lat: 32, lon: 120 } : DESTS[i];
+    return { yaw: -(s.lon + 90) * D, pitch: s.lat * D };
+  };
+  let yaw = view(-1).yaw, pitch = view(-1).pitch, zoom = 1;
+
+  let baseDist = 4;
+  function resize() {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const fill = w < 600 ? 0.62 : 0.8;   // スマホでは小さめにして、上の見出しと重ならないようにする
+    baseDist = 1 / (fill * Math.tan(17.5 * D) * Math.min(1, camera.aspect));
+    camera.setViewOffset(w, h, 0, w < 600 ? -h * 0.07 : 0, w, h);
+  }
+  new ResizeObserver(resize).observe(box);
+  resize();
+
+  // 画面に見えているときだけ描く
+  let visible = false;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const n = window.WORLD_ACTIVE;
+    const tg = view(n);
+    let ty = tg.yaw;
+    while (ty - yaw > Math.PI) ty -= Math.PI * 2;
+    while (ty - yaw < -Math.PI) ty += Math.PI * 2;
+    const k = Math.min(1, dt * 3);
+    yaw += (ty - yaw) * k;
+    pitch += (tg.pitch - pitch) * k;
+    zoom += ((n < 0 ? 1 : 0.86) - zoom) * k;
+    globe.rotation.y = yaw;
+    tilt.rotation.x = pitch;
+    camera.position.set(0, 0, baseDist * zoom);
+    camera.lookAt(0, 0, 0);
+
+    arcs.forEach((a, i) => {
+      a.p += ((i <= n ? 1 : 0) - a.p) * Math.min(1, dt * 2.5);
+      a.geo.setDrawRange(0, Math.floor(a.p * SEG) * PER_SEG);
+    });
+    marks.forEach((m, i) => {
+      const on = i === n;
+      m.mat.color.set(on ? 0xefb02a : 0xd9472b);
+      m.ringMat.color.copy(m.mat.color);
+      m.ring.scale.setScalar(on ? 1.25 + 0.2 * Math.sin(now / 300) : 1);
+    });
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

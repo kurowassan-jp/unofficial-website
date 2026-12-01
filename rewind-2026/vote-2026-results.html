@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 ファン投票の結果 ─ Maibaru Travel（非公式ファンサイト）</title>
+<meta name="description" content="Maibaru Travel 2026年の旅の動画、非公式ファン投票の集計結果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e; --bg2:#1a2547; --card:#11182c; --card2:#172038;
+  --ink:#f5f0e6; --muted:#a9b0c2; --line:rgba(245,240,230,.14); --track:rgba(245,240,230,.07);
+  --accent:#ffd27a; --ov:#7cb2ff; --jp:#ff9ec4; --th:#6fe6c0;
+  --fd:"Shippori Mincho",serif; --fc:"Barlow Condensed",sans-serif; --fb:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 800px at 80% -10%,var(--bg2),transparent 70%) fixed,var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font:600 13px var(--fc);letter-spacing:.18em;color:var(--muted)}
+.top a{text-decoration:none}
+.top a:hover{color:var(--accent)}
+.top-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+
+.hero{padding:48px 0 24px;text-align:center}
+.hero .kicker{font:600 14px var(--fc);letter-spacing:.4em;color:var(--accent)}
+.hero h1{font:800 clamp(30px,5vw,52px)/1.3 var(--fd);margin:12px 0 22px}
+.total{display:inline-flex;align-items:baseline;gap:10px;padding:14px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.total b{font:700 52px/1 var(--fc);color:var(--accent);font-variant-numeric:tabular-nums}
+.total span{color:var(--muted)}
+.meta{margin-top:14px;font-size:13px;color:var(--muted);display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center}
+.meta button{padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.meta button:hover{border-color:var(--accent);color:var(--accent)}
+.banner{max-width:640px;margin:20px auto 0;padding:12px 18px;border-radius:12px;border:1px dashed var(--accent);color:var(--accent);font-size:14px;display:none}
+.banner.on{display:block}
+
+.cat{padding:44px 0 8px}
+.cat-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cat-head .no{font:700 15px var(--fc);letter-spacing:.3em;color:var(--c)}
+.cat-head h2{font:800 clamp(22px,3vw,30px)/1.3 var(--fd)}
+.cat-head small{color:var(--muted);font-size:13px}
+
+/* 1位：大きく */
+.win{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;position:relative}
+/* 1位のサムネイルは、押すとその場で再生されるプレーヤー（YouTube の規約のため） */
+.player{position:relative;width:100%;min-width:0;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;min-height:200px}
+.player button.poster{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.player img{width:100%;height:100%;object-fit:contain;display:block}
+.player .play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;border-radius:12px;background:rgba(0,0,0,.72);display:grid;place-items:center;transition:background .2s}
+.player button.poster:hover .play,.player button.poster:focus-visible .play{background:#e62117}
+.player .play::before{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.src{font-size:12px;color:var(--muted)}
+.src b{color:var(--ink)}
+.win .crown{font:700 14px var(--fc);letter-spacing:.3em;color:var(--c)}
+.win .place{font:800 30px/1.3 var(--fd);margin:4px 0 6px}
+.win .ttl{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.win .num{margin-top:12px;font-size:14px;color:var(--muted)}
+.win .num b{font:700 34px var(--fc);color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.win a.yt{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* 2位以下：横棒 */
+.list{list-style:none;display:grid;gap:4px}
+.list li{display:grid;grid-template-columns:28px 128px minmax(0,1fr);gap:14px;align-items:center;padding:8px 10px;border-radius:12px;position:relative;transition:background .2s}
+.list li:hover,.list li:focus-within{background:var(--track)}
+.rk{font:700 20px var(--fc);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+/* 2位以下のサムネイルは、押すと YouTube で動画が開くリンク（大きさは YouTube の決まりの 120×70 以上） */
+.list a.th{display:block;width:128px;height:72px;border-radius:8px;overflow:hidden;background:#000}
+.list a.th:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.list img{width:128px;height:72px;object-fit:contain;display:block}
+.info{min-width:0}
+.info .line1{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.info .line1 b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .line1 span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.info .line1 span strong{color:var(--ink);font-weight:700}
+.bar{height:10px;margin-top:6px;border-radius:4px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:0 4px 4px 0;background:var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tip{position:absolute;right:10px;top:-34px;z-index:5;padding:6px 10px;border-radius:8px;background:#05080f;border:1px solid var(--line);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+.list li:hover .tip{opacity:1}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+
+.cta{text-align:center;margin:56px 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:var(--accent);color:#14110c;text-decoration:none;font-weight:700;letter-spacing:.1em}
+.hero h1,.cat-head{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.banner{background:rgba(8,12,24,.6)}
+.list li{background:rgba(8,12,24,.45)}
+footer{border-top:1px solid var(--line);padding:28px 0 80px;font-size:12px;color:var(--muted);text-align:center;line-height:2}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .win{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+  .win .place{font-size:24px}
+  .list li{grid-template-columns:22px 128px minmax(0,1fr);gap:10px;padding:8px 4px}
+  .total b{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="top-links">
+      <a href="vote-2026.html">← 投票ページ</a>
+      <a href="index.html">← REWIND 2026</a>
+    </span>
+    <span>UNOFFICIAL FAN SITE</span>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">MAIBARU TRAVEL · FAN VOTE 2026</div>
+    <h1>ファン投票 いまの結果</h1>
+    <div class="total"><b id="total">–</b><span>人が投票</span></div>
+    <div class="meta"><span id="updated">読み込み中…</span><button id="reload" type="button">最新にする</button></div>
+    <div class="banner" id="banner"></div>
+  </header>
+
+  <main id="cats"></main>
+
+  <div class="cta"><a class="btn" href="vote-2026.html" id="ctaBtn">投票ページへ →</a></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    このページは Maibaru Travel の<b>非公式</b>ファンサイトです。ご本人・運営、YouTube・Google LLC とは関係ありません。<br>
+    動画・サムネイルの著作権は Maibaru Travel に帰属します。YouTube の埋め込み機能で表示しています。投票結果は公式のものではありません。<br>
+    背景の映像：<a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a><br>
+    YouTube は Google LLC の商標です。動画を再生すると <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 利用規約</a> が適用されます。／<a href="../home/privacy.html">プライバシーポリシー</a>
+  </div>
+</footer>
+
+<script src="vote-2026-bg.js"></script>
+<script src="vote-2026-data.js"></script>
+<script>
+const COLORS = {overseas:"var(--ov)", domestic:"var(--jp)", thumb:"var(--th)"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* 集計先が未設定のときに見た目を確かめるための、仮の数字 */
+function sample(){
+  const r = {total:128, overseas:{}, domestic:{}, thumb:{}};
+  [41,33,29,19].forEach((n,i) => r.overseas[VOTE_VIDEOS.overseas[i].id] = n);
+  [22,18,15,14,12,11,10,9,7,6,4].forEach((n,i) => r.domestic[VOTE_VIDEOS.domestic[(i*5)%11].id] = n);
+  [24,17,15,13,11,10,9,8,6,5,4,3,2,1,0].forEach((n,i) => r.thumb[VOTE_ALL[(i*4)%15].id] = n);
+  return r;
+}
+
+function rows(key, counts){
+  const list = key === "thumb" ? VOTE_ALL : VOTE_VIDEOS[key];
+  return list.map(v => ({v, n: counts[v.id] || 0}))
+             .sort((a,b) => b.n - a.n || list.indexOf(a.v) - list.indexOf(b.v));
+}
+
+function render(data){
+  $("#total").textContent = data.total;
+  $("#cats").innerHTML = VOTE_CATEGORIES.map(c => {
+    const r = rows(c.key, data[c.key] || {});
+    const sum = r.reduce((s,x) => s + x.n, 0);
+    const max = r[0] ? r[0].n : 0;
+    const pct = n => sum ? Math.round(n / sum * 1000) / 10 : 0;
+    /* 同じ票数は同じ順位 */
+    let prev = null, rank = 0;
+    r.forEach((x,i) => { if(x.n !== prev){ rank = i + 1; prev = x.n; } x.rank = rank; });
+
+    let body;
+    if(!sum){
+      body = `<div class="empty">まだ投票がありません。</div>`;
+    }else{
+      const tops = r.filter(x => x.rank === 1);
+      const rest = r.filter(x => x.rank !== 1);
+      body = tops.map(x => `
+        <div class="win">
+          <div class="player" data-id="${x.v.id}">
+            <button class="poster" type="button" aria-label="${esc(x.v.title)} を再生">
+              <img src="${voteThumb(x.v.id, "maxresdefault")}" data-fallback="${voteThumb(x.v.id)}" alt="${esc(x.v.title)} のサムネイル">
+              <span class="play" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div>
+            <div class="crown">No.1${tops.length > 1 ? "（同票）" : ""}</div>
+            <div class="place">${esc(x.v.place)}</div>
+            <div class="ttl">${esc(x.v.title)}</div>
+            <div class="num"><b>${x.n}</b>票（${pct(x.n)}%）</div>
+            <a class="yt" href="${voteWatch(x.v.id)}" target="_blank" rel="noopener">YouTube で見る ↗</a>
+          </div>
+        </div>`).join("") +
+        `<ol class="list">${rest.map(x => `
+          <li>
+            <span class="rk">${x.rank}</span>
+            <a class="th" href="${voteWatch(x.v.id)}" target="_blank" rel="noopener" aria-label="${esc(x.v.title)} を YouTube で見る"><img src="${voteThumb(x.v.id)}" alt="" loading="lazy" width="128" height="72"></a>
+            <div class="info">
+              <div class="line1"><b>${esc(x.v.place)}</b><span><strong>${x.n}</strong>票・${pct(x.n)}%</span></div>
+              <div class="bar"><i data-w="${max ? x.n / max * 100 : 0}"></i></div>
+            </div>
+            <span class="tip">${esc(x.v.title)}</span>
+          </li>`).join("")}</ol>`;
+    }
+    return `
+    <section class="cat" style="--c:${COLORS[c.key]}">
+      <div class="cat-head">
+        <div><div class="no">${c.no} — ${c.en}</div><h2>${c.ja}</h2><p class="src">動画・サムネイルの出典：<b>YouTube</b>（Maibaru Travel チャンネル）</p></div>
+        <small>${c.q}　${sum}票</small>
+      </div>
+      ${body}
+    </section>`;
+  }).join("");
+
+  document.querySelectorAll("img[data-fallback]").forEach(img =>
+    img.addEventListener("error", () => { if(img.src !== img.dataset.fallback) img.src = img.dataset.fallback; }, {once:true}));
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%")));
+}
+
+async function load(){
+  const banner = $("#banner");
+  if(!VOTE_GAS_URL){
+    banner.textContent = "サンプル表示です（集計先がまだ設定されていないため、仮の数字を表示しています）。";
+    banner.classList.add("on");
+    render(sample());
+    $("#updated").textContent = "サンプル";
+    return;
+  }
+  $("#updated").textContent = "読み込み中…";
+  try{
+    const res = await fetch(VOTE_GAS_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.error || "error");
+    banner.classList.remove("on");
+    render(data);
+    $("#updated").textContent = "最終更新 " + new Date(data.updated || Date.now()).toLocaleString("ja-JP", {month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"});
+  }catch(err){
+    banner.textContent = "結果を読み込めませんでした。時間をおいて「最新にする」を押してください。";
+    banner.classList.add("on");
+    $("#updated").textContent = "";
+  }
+}
+$("#reload").addEventListener("click", load);
+
+/* 1位のサムネイルを押したら、その場で YouTube の埋め込みプレーヤーに切りかえる（同時に再生するのは1本だけ） */
+$("#cats").addEventListener("click", e => {
+  const poster = e.target.closest(".poster");
+  if(!poster) return;
+  const player = poster.parentElement, id = player.dataset.id, v = voteFind(id);
+  document.querySelectorAll(".player iframe").forEach(f => {
+    const p = f.parentElement;
+    if(p !== player && p.dataset.poster) p.innerHTML = p.dataset.poster;
+  });
+  player.dataset.poster = player.innerHTML;
+  player.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+    title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+});
+
+if(VOTE_DEADLINE && Date.now() > new Date(VOTE_DEADLINE).getTime()){
+  document.querySelector(".hero h1").textContent = "ファン投票 最終結果";
+  $("#ctaBtn").style.display = "none";
+}
+load();
+</script>
+</body>
+</html>
