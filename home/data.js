@@ -323,7 +323,7 @@ const countries = [
     {title:"香港旅行🇭🇰1泊2日で大満喫！初めての香港は異世界でした…", url:"https://youtu.be/uzCC1Gbu4wo", thumb:""}
   ]},
   {name:"中国", continent:"asia", videos:[]},
-  {name:"タイ（特設サイト）", continent:"asia", videos:[], link:"../thailand/thailand.html"},
+  //{name:"タイ（特設サイト）", continent:"asia", videos:[], link:"../thailand/thailand.html"},
   {name:"タイ", continent:"asia", videos:[
     {title:"タイ旅行🇹🇭人生で一度は行きたい！タイで最も美しい島、クート島", url:"https://youtu.be/SgFnGfHiTT0", thumb:""},
     {title:"タイ旅行🇹🇭これだけは食べたい！バンコク絶品グルメ6選", url:"https://youtu.be/SzN9Ak-KKag", thumb:""},
