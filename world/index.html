@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Gate Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 濃い色のパレット：深いティール × テラコッタ */
+    --teal:#2f7f86;
+    --aqua:#7cc3c6;           /* 濃い地の上で読める明るめのティール */
+    --cream:#f3e6c8;
+    --apricot:#e8a35f;
+    --leaf:#8fbf6a;
+    --terracotta:#c8693f;
+    --coral:#e0705a;
+    /* ページの地と文字 */
+    --paper:#0f2a30;          /* 地色：深いティール */
+    --band1:#133840;          /* 出発案内のエリア */
+    --band2:#182c3a;          /* ゲートのエリア：深い藍 */
+    --ink:#f3e6c8;            /* 文字：クリーム */
+    --dark:#0b1f24;           /* 明るい札の上の文字 */
+    --muted:#8fb0b2;
+    --line:rgba(243,230,200,.14);
+    --deep:#0d2328;           /* 搭乗画面 */
+    --header:#11454c;         /* 一番上のバー：濃いティール */
+    --sign:var(--terracotta); /* ボタン */
+    --board:#0b1f24;
+    --flap:#163a40;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .cond{font-family:"Barlow Condensed",sans-serif}
+
+  /* ---------- 天井のサイン ---------- */
+  .signbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--header);color:var(--ink);border-bottom:3px solid var(--terracotta)}
+  .signbar .logo{font:700 18px "Barlow Condensed";letter-spacing:.3em}
+  .signbar .ico{display:grid;place-items:center;width:30px;height:30px;background:var(--terracotta);color:var(--cream);border-radius:50%;font-size:15px}
+  .signbar nav{margin-left:auto;display:flex;gap:18px;font:700 14px "Barlow Condensed";letter-spacing:.2em}
+  .signbar nav a{color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+  .signbar nav a:hover{border-color:var(--ink)}
+  .signbar .clock{font:700 18px "Barlow Condensed";letter-spacing:.08em;font-variant-numeric:tabular-nums;background:var(--dark);color:var(--apricot);padding:3px 12px;border-radius:999px}
+
+  /* ---------- 大きな窓（滑走路） ---------- */
+  .window{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden;isolation:isolate}
+  /* 窓の外：シンガポール空港滑走路景色.mp4（サイト管理人が撮影） */
+  .takeoff{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#000}
+  .veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+     linear-gradient(180deg,rgba(11,31,36,.45) 0%,rgba(11,31,36,.2) 45%,rgba(11,31,36,.6) 82%,var(--band1) 100%),
+     radial-gradient(ellipse at 50% 42%,rgba(11,31,36,.55),transparent 62%)}
+  @keyframes blink{50%{opacity:.25}}
+  .hero{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px 8%;color:#fffdf7}
+  .hero .k{font:700 13px "Barlow Condensed";letter-spacing:.6em;color:var(--apricot);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .hero h1{margin-top:12px;font-size:clamp(36px,7vw,84px);line-height:1.2;letter-spacing:.1em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  .hero p{margin-top:14px;font-size:15px;letter-spacing:.2em;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .hero a{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--sign);color:#fff8ea;text-decoration:none;font-weight:700;letter-spacing:.2em;padding:13px 26px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+  /* ---------- 出発案内板 ---------- */
+  .depart{max-width:1120px;margin:0 auto;padding:60px 16px 60px}
+  .band-aqua{background:var(--band1)}
+  .sec-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .sec-h .ico{display:grid;place-items:center;width:46px;height:46px;background:var(--terracotta);color:var(--cream);border-radius:50%;font-size:22px}
+  .sec-h h2{font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed";letter-spacing:.14em}
+  .sec-h h2{color:var(--ink)}
+  .sec-h small{display:block;font-size:13px;letter-spacing:.3em;color:var(--muted);margin-top:6px;font-family:"Zen Kaku Gothic New"}
+  .sec-h .note{margin-left:auto;font-size:12px;color:var(--ink);opacity:.7;letter-spacing:.1em}
+
+  .board{margin-top:22px;background:var(--board);border-radius:14px;padding:12px;border:1px solid #1e464d;box-shadow:inset 0 0 0 4px #081619,0 24px 50px rgba(0,0,0,.35);overflow-x:auto;color:#fffdf7}
+  .row{display:grid;grid-template-columns:128px 140px minmax(200px,1fr) 64px 64px 190px;align-items:center;gap:16px;padding:10px 12px;border-radius:8px;min-width:900px;text-decoration:none;color:#fffdf7}
+  .row.head{font:600 12px "Barlow Condensed";letter-spacing:.3em;color:var(--aqua);padding-bottom:6px;border-bottom:1px solid rgba(168,222,224,.2);border-radius:0}
+  a.row{cursor:pointer;transition:background .2s}
+  a.row:hover,a.row:focus-visible{background:#12313a;outline:none}
+  a.row:hover .go{opacity:1;transform:none}
+  .flaps{display:flex;gap:2px}
+  .flaps span{position:relative;display:grid;place-items:center;min-width:20px;height:34px;padding:0 3px;background:var(--flap);border-radius:3px;font:700 22px "Barlow Condensed";color:#fffdf7;overflow:hidden}
+  .flaps span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.4)}
+  .flaps.ja span{font:700 18px "Zen Kaku Gothic New";min-width:28px}
+  .flaps.y span{color:var(--apricot)}        /* 時刻 */
+  .flaps.g span{color:var(--aqua)}           /* ゲート */
+  .st{font:700 15px "Barlow Condensed";letter-spacing:.18em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .st.boarding{color:var(--leaf)}.st.boarding::before{animation:blink 1s infinite}
+  .st.final{color:var(--coral)}.st.final::before{animation:blink .5s infinite}
+  .st.ontime{color:var(--aqua)}
+  .go{font:700 13px "Barlow Condensed";letter-spacing:.2em;color:var(--cream);opacity:0;transform:translateX(-6px);transition:.25s;margin-left:auto}
+  .local{font:600 13px "Barlow Condensed";letter-spacing:.12em;color:var(--aqua);margin-top:2px;font-variant-numeric:tabular-nums}
+
+  /* ---------- ゲート（カード） ---------- */
+  .gates{max-width:1120px;margin:0 auto;padding:60px 16px 90px}
+  .band-cream{background:var(--band2)}
+  .cards{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .gate{position:relative;display:block;border-radius:14px;overflow:hidden;background:#000;text-decoration:none;color:#fffdf7;aspect-ratio:3/4;isolation:isolate;box-shadow:0 14px 30px rgba(0,0,0,.35);border:3px solid var(--teal)}
+  .gate:nth-child(4n+1){border-color:var(--terracotta)}
+  .gate:nth-child(4n+2){border-color:var(--teal)}
+  .gate:nth-child(4n+3){border-color:var(--apricot)}
+  .gate:nth-child(4n+4){border-color:var(--leaf)}
+  .gate img,.gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .4s}
+  .gate video{opacity:0}
+  .gate.play video{opacity:1}
+  .gate:hover img,.gate:hover video{transform:scale(1.05)}
+  .gate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 50%,rgba(0,0,0,.85));z-index:1}
+  .gate .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
+  .gate .gno{background:var(--cream);color:var(--dark);font:700 18px/1 "Barlow Condensed";padding:7px 10px;border-radius:5px;letter-spacing:.06em}
+  .gate .code{font:700 18px "Barlow Condensed";letter-spacing:.2em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .gate .bot{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
+  .gate .en{font:600 13px "Barlow Condensed";letter-spacing:.4em;color:#f5bd7f;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .gate h3{font-size:30px;letter-spacing:.08em;margin-top:2px}
+  .gate p{margin-top:8px;font-size:13px;line-height:1.8;color:#f3efe4}
+  .gate .cta{margin-top:12px;display:inline-block;font:700 13px "Barlow Condensed";letter-spacing:.25em;border-bottom:2px solid var(--terracotta);padding-bottom:3px}
+
+  /* 戻るリンク */
+  .backlink{font:700 13px "Barlow Condensed";letter-spacing:.16em;color:var(--ink);text-decoration:none;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;white-space:nowrap;transition:background .2s,border-color .2s}
+  .backlink:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .foot-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .foot-links a{font:700 14px "Zen Kaku Gothic New";letter-spacing:.08em;color:var(--ink);text-decoration:none;padding:10px 20px;border-radius:999px;background:var(--sign)}
+  .foot-links a+a{background:transparent;border:1.5px solid var(--line)}
+  footer{background:var(--header);border-top:3px solid var(--terracotta);padding:26px 16px;text-align:center;font:600 12px "Barlow Condensed";letter-spacing:.35em;color:var(--muted)}
+  /* 非公式ファンサイトの表記 */
+  .fan-note{max-width:760px;margin:0 auto 20px;font:400 12px/1.9 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:var(--muted)}
+  .fan-note b{display:block;margin-bottom:4px;font:700 12px "Barlow Condensed";letter-spacing:.35em;color:var(--ink)}
+  .fan-note strong{color:var(--ink)}
+  .fan-note a{color:var(--ink);text-underline-offset:3px}
+
+  /* ---------- 搭乗アニメーション ---------- */
+  .boarding-ov{position:fixed;inset:0;z-index:100;background:var(--deep);color:#fffdf7;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .35s}
+  .boarding-ov.on{opacity:1;pointer-events:auto}
+  .boarding-ov .box{text-align:center;padding:0 16px}
+  .boarding-ov .k{font:700 14px "Barlow Condensed";letter-spacing:.6em;color:var(--apricot)}
+  .boarding-ov h2{margin-top:12px;font-size:clamp(34px,7vw,72px);letter-spacing:.1em}
+  .boarding-ov .path{position:relative;margin:28px auto 0;width:min(420px,80vw);height:2px;background:repeating-linear-gradient(90deg,var(--aqua) 0 8px,transparent 8px 16px)}
+  .boarding-ov .path b{position:absolute;top:50%;left:0;transform:translate(-50%,-55%);font-size:26px;color:var(--terracotta)}
+  .boarding-ov.on .path b{animation:fly 1.1s ease-in-out forwards}
+  @keyframes fly{to{left:100%}}
+  .boarding-ov .ends{display:flex;justify-content:space-between;width:min(420px,80vw);margin:10px auto 0;font:700 18px "Barlow Condensed";letter-spacing:.2em;color:var(--aqua)}
+
+  @media (max-width:640px){
+    .signbar nav{display:none}
+    .signbar .clock{margin-left:auto}
+    .sec-h .note{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .st::before{animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="signbar">
+  <a class="backlink" href="../rewind-2026/index.html">← REWIND 2026</a>
+  <span class="ico">✈</span>
+  <span class="logo">WORLD GATE</span>
+  <nav><a href="#departures">DEPARTURES</a><a href="#gates">GATES</a></nav>
+  <span class="clock" id="clock">--:--</span>
+</header>
+
+<section class="window" aria-label="空港の窓から見える滑走路">
+  <video class="takeoff" src="video/singapore-runway.mp4" poster="img/singapore-runway.jpg" autoplay muted loop playsinline></video>
+  <script>
+    /* スマホ画面（幅640px以下）では、見せたい場面が始まる3秒目から再生し、ループも3秒目に戻す */
+    (function () {
+      if (!matchMedia('(max-width:640px)').matches) return;
+      const START = 3;
+      const v = document.querySelector('.takeoff');
+      v.loop = false;
+      v.src = 'video/singapore-runway.mp4#t=' + START;
+      v.addEventListener('loadedmetadata', () => { if (v.currentTime < START) v.currentTime = START; });
+      v.addEventListener('ended', () => { v.currentTime = START; v.play().catch(() => {}); });
+    })();
+  </script>
+  <div class="veil"></div>
+  <div class="hero">
+    <div class="k">INTERNATIONAL DEPARTURES</div>
+    <h1>さあ、海外へ。</h1>
+    <p>行き先を選んで、搭乗ゲートへ。</p>
+    <a href="#departures">出発案内を見る ↓</a>
+  </div>
+</section>
+
+<div class="band-aqua">
+<section class="depart" id="departures">
+  <div class="sec-h">
+    <span class="ico">✈</span>
+    <div><h2>DEPARTURES</h2><small>出発便のご案内</small></div>
+    <span class="note">行き先をクリックすると搭乗します</span>
+  </div>
+  <div class="board" role="list">
+    <div class="row head"><span>TIME</span><span>FLIGHT</span><span>DESTINATION</span><span>GATE</span><span>LOCAL</span><span>REMARKS</span></div>
+    <div id="rows"></div>
+  </div>
+</section>
+</div>
+
+<div class="band-cream">
+<section class="gates" id="gates">
+  <div class="sec-h">
+    <span class="ico cond" style="font-weight:700">G</span>
+    <div><h2>GATES</h2><small>搭乗ゲート</small></div>
+    <span class="note">カードにカーソルをのせると映像が流れます</span>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+</div>
+
+<footer>
+  <div class="foot-links">
+    <a href="../rewind-2026/index.html">← REWIND 2026（ふりかえり）へ戻る</a>
+    <a href="../home/index.html">ファンサイトのトップへ</a>
+  </div>
+  <div class="fan-note">
+    <b>UNOFFICIAL FAN SITE</b>
+    このページは、ファンが個人で作った<strong>非公式</strong>のページです。Maibaru Travel ご本人・運営とは関係ありません。内容は個人がまとめたもので、正確性を保証するものではありません。<br>
+    動画の著作権は Maibaru Travel に帰属します。各国のページでは、動画を YouTube の埋め込みプレーヤーで表示しています（YouTube・Google LLC とは関係ありません）。<br>
+    各国の風景の映像・画像：サイト管理人が Google Gemini で生成したイメージ（動画本編の映像ではありません）／空港の映像：サイト管理人が撮影／フォント：Google Fonts（SIL Open Font License）<br>
+    YouTube は Google LLC の商標です。／<a href="../home/privacy.html">プライバシーポリシー</a>
+  </div>
+  WORLD GATE TERMINAL · HAVE A NICE FLIGHT
+</footer>
+
+<div class="boarding-ov" id="ov" aria-live="polite">
+  <div class="box">
+    <div class="k">NOW BOARDING</div>
+    <h2 id="ov-to">—</h2>
+    <div class="path"><b>✈</b></div>
+    <div class="ends"><span>TYO</span><span id="ov-code">—</span></div>
+  </div>
+</div>
+
+<script>
+  /* 出発便（＝海外の旅）。上から出発の早い順（min＝今から何分後に出発するか）。
+     flight：便名は「MT」＋動画の公開日（月日4けた）。例：2月28日公開 → MT0228
+     fallback：その国の動画・画像がまだ無いときに代わりに使う国。
+     video/◯◯.mp4・img/◯◯.jpg を置けば、自動でそちらに差しかわります。 */
+  const FLIGHTS = [
+    { id:"korea",       ja:"韓国",         en:"GYEONGJU",   code:"KPO", flight:"MT1120", gate:"G1", tz:"Asia/Seoul",       min:10, fallback:"switzerland",
+      desc:"新羅の古都・慶州と、伝統の村・安東。火の粉が舞う夜の火祭りへ。" },
+    { id:"kenya",       ja:"ケニア",       en:"NAIROBI",    code:"NBO", flight:"MT0228", gate:"A1", tz:"Africa/Nairobi",   min:25,
+      desc:"アンボセリ、マサイマラ、ナクル湖。野生動物に会う7日間のサファリ。" },
+    { id:"switzerland", ja:"スイス",       en:"ZURICH",     code:"ZRH", flight:"MT0904", gate:"B4", tz:"Europe/Zurich",    min:40,
+      desc:"チューリッヒから湖とアルプスへ。マッターホルンのふもとを歩く8日間。" },
+    { id:"portugal",    ja:"ポルトガル",   en:"PORTO",      code:"OPO", flight:"MT0918", gate:"C7", tz:"Europe/Lisbon",    min:55,
+      desc:"港町ポルトから南へ縦断。“世界の果て”サグレスをめざす1週間。" },
+    { id:"denmark",     ja:"デンマーク",   en:"COPENHAGEN", code:"CPH", flight:"MT0731", gate:"E3", tz:"Europe/Copenhagen", min:70, fallback:"portugal",
+      desc:"北欧の旅のはじまり。カラフルな港町と、アンデルセンの故郷オーデンセ。" },
+    { id:"norway",      ja:"ノルウェー",   en:"OSLO",       code:"OSL", flight:"MT0731", gate:"D2", tz:"Europe/Oslo",      min:85,
+      desc:"雨の街ベルゲンから、ソグネフィヨルドのクルーズ、首都オスロへ。" },
+    { id:"sweden",      ja:"スウェーデン", en:"STOCKHOLM",  code:"ARN", flight:"MT0731", gate:"F5", tz:"Europe/Stockholm", min:100, fallback:"norway",
+      desc:"古城の街オレブロを通って、北欧の旅の終点ストックホルムへ。" },
+  ];
+
+  /* ---------- 時刻 ---------- */
+  const two = n => String(n).padStart(2, '0');
+  const hm = d => `${two(d.getHours())}:${two(d.getMinutes())}`;
+  const localTime = tz => new Intl.DateTimeFormat('ja-JP', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  function tickClock() { document.getElementById('clock').textContent = hm(new Date()); }
+  tickClock(); setInterval(tickClock, 1000 * 10);
+
+  /* ---------- 出発案内板（パタパタ表示） ---------- */
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const flapHTML = (txt, cls = '') => `<span class="flaps ${cls}">${[...txt].map(c => `<span data-c="${c}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`;
+
+  // 文字をランダムに回してから、正しい文字で止める
+  function spin(el, delay = 0) {
+    el.querySelectorAll('span[data-c]').forEach((s, i) => {
+      const final = s.dataset.c;
+      if (final === ' ') return;
+      let n = 6 + i * 2 + Math.floor(Math.random() * 4);
+      setTimeout(function step() {
+        if (n-- <= 0) { s.textContent = final; return; }
+        s.textContent = /[A-Z0-9:]/.test(final) ? CHARS[Math.floor(Math.random() * CHARS.length)] : '・';
+        setTimeout(step, 45);
+      }, delay);
+    });
+  }
+
+  // 出発時刻は「今から数十分後」になるように毎回計算
+  const base = new Date(); base.setSeconds(0, 0);
+  base.setMinutes(Math.ceil(base.getMinutes() / 5) * 5);
+  function status(min) {
+    if (min <= 20) return ['final', 'FINAL CALL'];
+    if (min <= 45) return ['boarding', 'BOARDING'];
+    return ['ontime', 'ON TIME'];
+  }
+
+  const rows = document.getElementById('rows');
+  FLIGHTS.forEach((f, i) => {
+    const t = new Date(base.getTime() + f.min * 60000);
+    const [cls, label] = status(f.min);
+    const a = document.createElement('a');
+    a.className = 'row';
+    a.href = `${f.id}.html`;
+    a.dataset.i = i;
+    a.innerHTML = `
+      ${flapHTML(hm(t), 'y')}
+      ${flapHTML(f.flight)}
+      <span class="dest">${flapHTML(f.en.padEnd(7, ' '))}</span>
+      ${flapHTML(f.gate, 'g')}
+      <span class="local" data-tz="${f.tz}">${localTime(f.tz)}</span>
+      <span class="st ${cls}">${label}<span class="go">GO →</span></span>`;
+    rows.appendChild(a);
+  });
+  rows.querySelectorAll('.flaps').forEach((el, i) => spin(el, 300 + i * 60));
+
+  // 行き先を「英語 ⇄ 日本語」で交互に切りかえる
+  let showJa = false;
+  setInterval(() => {
+    showJa = !showJa;
+    rows.querySelectorAll('.row').forEach((r, i) => {
+      const f = FLIGHTS[i];
+      const dest = r.querySelector('.dest');
+      dest.innerHTML = showJa ? flapHTML(f.ja, 'ja') : flapHTML(f.en.padEnd(7, ' '));
+      spin(dest, i * 120);
+    });
+    document.querySelectorAll('.local').forEach(el => el.textContent = localTime(el.dataset.tz));
+  }, 5000);
+
+  /* ---------- ゲートのカード ---------- */
+  const cards = document.getElementById('cards');
+  FLIGHTS.forEach(f => {
+    const a = document.createElement('a');
+    a.className = 'gate';
+    a.href = `${f.id}.html`;
+    a.innerHTML = `
+      <img src="img/${f.id}.jpg" alt="${f.ja}の風景（イメージ）" loading="lazy"${f.fallback ? ` onerror="this.onerror=null;this.src='img/${f.fallback}.jpg'"` : ''}>
+      <video muted loop playsinline preload="none" src="video/${f.id}.mp4"></video>
+      <div class="top"><span class="gno">GATE ${f.gate}</span><span class="code">${f.code}</span></div>
+      <div class="bot">
+        <div class="en">${f.en}</div>
+        <h3>${f.ja}</h3>
+        <p>${f.desc}</p>
+        <span class="cta">BOARD →</span>
+      </div>`;
+    const v = a.querySelector('video');
+    // 動画がまだ無い国は、代わりの国の動画を流す
+    if (f.fallback) v.addEventListener('error', () => { if (!v.dataset.fb) { v.dataset.fb = '1'; v.src = `video/${f.fallback}.mp4`; if (a.matches(':hover')) v.play().then(() => a.classList.add('play')).catch(() => {}); } });
+    a.addEventListener('mouseenter', () => { v.play().then(() => a.classList.add('play')).catch(() => {}); });
+    a.addEventListener('mouseleave', () => { a.classList.remove('play'); v.pause(); });
+    cards.appendChild(a);
+  });
+
+  /* ---------- 搭乗アニメーションをはさんでページ移動 ---------- */
+  const ov = document.getElementById('ov');
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a.row, a.gate');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = FLIGHTS.find(x => link.getAttribute('href') === `${x.id}.html`);
+    document.getElementById('ov-to').textContent = `${f.ja}へ`;
+    document.getElementById('ov-code').textContent = f.code;
+    ov.classList.add('on');
+    setTimeout(() => { location.href = link.href; }, 1300);
+  });
+  // ブラウザの「戻る」で帰ってきたとき、オーバーレイを消しておく
+  addEventListener('pageshow', () => ov.classList.remove('on'));
+</script>
+</body>
+</html>
